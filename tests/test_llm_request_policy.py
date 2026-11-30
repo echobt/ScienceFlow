@@ -100,6 +100,26 @@ def test_end_with_user_closes_an_assistant_prefill_only(tmp_path):
     assert third == prefill
 
 
+def test_flatten_tool_history_only_without_tools(tmp_path):
+    stage = _registry(tmp_path, {"flatten_tool_history": True})
+    inner = _Capture()
+    transport = _RequestPolicyTransport(inner, request_policy_for_stage(stage))
+    history = [
+        {"role": "user", "content": "task"},
+        {"role": "assistant", "content": "", "tool_calls": [
+            {"id": "c1", "type": "function", "function": {"name": "bash", "arguments": "{\"cmd\": \"ls\"}"}}]},
+        {"role": "tool", "tool_call_id": "c1", "content": "a.txt"},
+        {"role": "user", "content": "summarise"},
+    ]
+    _post(transport, {"model": "bedrock/opus", "messages": history})
+    _post(transport, {"model": "bedrock/opus", "messages": history, "tools": [{"type": "function"}]})
+    flat, kept = (json.loads(r.content)["messages"] for r in inner.seen)
+    assert [m["role"] for m in flat] == ["user", "assistant", "user", "user"]
+    assert "tool_calls" not in flat[1] and "bash" in flat[1]["content"] and "ls" in flat[1]["content"]
+    assert flat[2] == {"role": "user", "content": "[tool result c1] a.txt"}
+    assert kept == history
+
+
 def test_no_policy_keeps_the_stock_transport(tmp_path):
     stage = _registry(tmp_path, None)
     assert request_policy_for_stage(stage) == {}

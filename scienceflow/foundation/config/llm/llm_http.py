@@ -105,7 +105,7 @@ def request_policy_for_stage(stage: StageConfig) -> dict[str, dict[str, Any]]:
     """Per concrete model, the request policy declared in the private model registry.
 
     A registry alias may carry ``"request_policy": {"drop_params": [...], "replace_values": {...},
-    "end_with_user": "...", "headers": {...}}``.
+    "end_with_user": "...", "flatten_tool_history": true, "headers": {...}}``.
     ``drop_params`` removes JSON body keys the provider refuses (Bedrock Claude Opus 5.5 / Fable 5.2
     behind gomodel answer HTTP 400 "`temperature` is deprecated for this model" to any temperature);
     ``replace_values`` maps one value of a top-level key to another, e.g. ``{"tool_choice": {"none": "auto"}}``:
@@ -116,6 +116,10 @@ def request_policy_for_stage(stage: StageConfig) -> dict[str, dict[str, Any]]:
     ``end_with_user`` is a short user message appended when ``messages`` ends on an assistant message
     without tool calls (the LNR protected-EDA summary is projected as assistant turns): Opus 5.5 / Fable 5.2
     answer HTTP 400 "This model does not support assistant message prefill";
+    ``flatten_tool_history`` (bool): when a request carries NO tools but its history holds tool calls or tool
+    results (ScienceFlow's tool-less summary turns), they are rewritten as plain text (the call as an
+    assistant line, the result as a user line): Bedrock refuses toolUse / toolResult blocks without a
+    toolConfig (HTTP 400 "The toolConfig field must be defined"), and gomodel sends none when tools are absent;
     ``headers`` adds non-secret gateway headers (for example ``X-GoModel-User-Path`` so the gateway's
     audit can tell this tool's requests apart). Keys are never read from here. The policy is keyed by
     the concrete ``model`` string because one client may serve several aliases.
@@ -137,8 +141,10 @@ def request_policy_for_stage(stage: StageConfig) -> dict[str, dict[str, Any]]:
         headers = raw.get("headers") or {}
         replace = raw.get("replace_values") or {}
         end_with_user = raw.get("end_with_user") or ""
+        flatten = raw.get("flatten_tool_history", False)
         if (
-            not isinstance(end_with_user, str)
+            not isinstance(flatten, bool)
+            or not isinstance(end_with_user, str)
             or not isinstance(drop, list)
             or not isinstance(headers, dict)
             or not isinstance(replace, dict)
@@ -146,15 +152,45 @@ def request_policy_for_stage(stage: StageConfig) -> dict[str, dict[str, Any]]:
         ):
             raise ValueError(
                 f"request_policy of model {model!r} must hold a list drop_params, a mapping headers, "
-                "a mapping of mappings replace_values and a string end_with_user"
+                "a mapping of mappings replace_values, a string end_with_user and a bool flatten_tool_history"
             )
         policy[model] = {
             "drop_params": frozenset(str(item) for item in drop),
             "replace_values": {str(k): dict(v) for k, v in replace.items()},
             "end_with_user": end_with_user.strip(),
+            "flatten_tool_history": flatten,
             "headers": {str(k): str(v) for k, v in headers.items()},
         }
     return policy
+
+
+def _text_of(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
+    return "" if content is None else str(content)
+
+
+def _flatten_tool_history(messages: list[Any]) -> list[Any] | None:
+    """Tool calls and tool results as plain text; None when the history holds neither."""
+    if not any(isinstance(m, dict) and (m.get("tool_calls") or m.get("role") == "tool") for m in messages):
+        return None
+    out: list[Any] = []
+    for m in messages:
+        if not isinstance(m, dict):
+            out.append(m)
+        elif m.get("role") == "assistant" and m.get("tool_calls"):
+            lines = [_text_of(m.get("content"))] if _text_of(m.get("content")).strip() else []
+            for call in m["tool_calls"]:
+                fn = call.get("function") or {} if isinstance(call, dict) else {}
+                lines.append(f"[tool call {call.get('id', '')} {fn.get('name', '')}] {fn.get('arguments', '')}")
+            out.append({"role": "assistant", "content": "\n".join(lines)})
+        elif m.get("role") == "tool":
+            out.append({"role": "user", "content": f"[tool result {m.get('tool_call_id', '')}] {_text_of(m.get('content'))}"})
+        else:
+            out.append(m)
+    return out
 
 
 class _RequestPolicyTransport(httpx.AsyncBaseTransport):
@@ -183,6 +219,11 @@ class _RequestPolicyTransport(httpx.AsyncBaseTransport):
                         data[key] = mapping[value]
                         replaced.append(key)
                 messages = data.get("messages")
+                if rule["flatten_tool_history"] and not data.get("tools") and isinstance(messages, list):
+                    flat = _flatten_tool_history(messages)
+                    if flat is not None:
+                        data["messages"] = messages = flat
+                        replaced.append("messages")
                 if (
                     rule["end_with_user"]
                     and isinstance(messages, list)
