@@ -33,8 +33,10 @@ Optional corporate proxy is wired through the same client when
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import httpx
@@ -99,6 +101,115 @@ def _resolve_proxy_settings(stage: StageConfig) -> httpx.Proxy | None:
         raise ValueError("Invalid proxy URL configuration") from exc
 
 
+def request_policy_for_stage(stage: StageConfig) -> dict[str, dict[str, Any]]:
+    """Per concrete model, the request policy declared in the private model registry.
+
+    A registry alias may carry ``"request_policy": {"drop_params": [...], "replace_values": {...},
+    "end_with_user": "...", "headers": {...}}``.
+    ``drop_params`` removes JSON body keys the provider refuses (Bedrock Claude Opus 5.5 / Fable 5.2
+    behind gomodel answer HTTP 400 "`temperature` is deprecated for this model" to any temperature);
+    ``replace_values`` maps one value of a top-level key to another, e.g. ``{"tool_choice": {"none": "auto"}}``:
+    Bedrock's Converse API has no tool_choice "none", gomodel then omits toolConfig and Bedrock refuses a
+    history that holds toolUse blocks (HTTP 400 "The toolConfig field must be defined"). ScienceFlow's
+    turns that ask for "none" already discard any tool call the model returns (the stage-commit guard,
+    the ephemeral session's empty tool_call_transformer), so "auto" keeps their behaviour;
+    ``end_with_user`` is a short user message appended when ``messages`` ends on an assistant message
+    without tool calls (the LNR protected-EDA summary is projected as assistant turns): Opus 5.5 / Fable 5.2
+    answer HTTP 400 "This model does not support assistant message prefill";
+    ``headers`` adds non-secret gateway headers (for example ``X-GoModel-User-Path`` so the gateway's
+    audit can tell this tool's requests apart). Keys are never read from here. The policy is keyed by
+    the concrete ``model`` string because one client may serve several aliases.
+    """
+    from scienceflow.foundation.config.llm.model_registry import default_model_config_path
+
+    path = Path(stage.model_config_path).expanduser() if stage.model_config_path else default_model_config_path()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    policy: dict[str, dict[str, Any]] = {}
+    for spec in (payload.get("models") or {}).values() if isinstance(payload, dict) else ():
+        raw = spec.get("request_policy") if isinstance(spec, dict) else None
+        model = str(spec.get("model") or "").strip() if isinstance(spec, dict) else ""
+        if not model or not isinstance(raw, dict):
+            continue
+        drop = raw.get("drop_params") or []
+        headers = raw.get("headers") or {}
+        replace = raw.get("replace_values") or {}
+        end_with_user = raw.get("end_with_user") or ""
+        if (
+            not isinstance(end_with_user, str)
+            or not isinstance(drop, list)
+            or not isinstance(headers, dict)
+            or not isinstance(replace, dict)
+            or not all(isinstance(v, dict) for v in replace.values())
+        ):
+            raise ValueError(
+                f"request_policy of model {model!r} must hold a list drop_params, a mapping headers, "
+                "a mapping of mappings replace_values and a string end_with_user"
+            )
+        policy[model] = {
+            "drop_params": frozenset(str(item) for item in drop),
+            "replace_values": {str(k): dict(v) for k, v in replace.items()},
+            "end_with_user": end_with_user.strip(),
+            "headers": {str(k): str(v) for k, v in headers.items()},
+        }
+    return policy
+
+
+class _RequestPolicyTransport(httpx.AsyncBaseTransport):
+    """Apply :func:`request_policy_for_stage` to each JSON POST body by its ``model`` field."""
+
+    def __init__(self, inner: httpx.AsyncBaseTransport, policy: dict[str, dict[str, Any]]) -> None:
+        self._inner = inner
+        self._policy = policy
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and "json" in request.headers.get("content-type", ""):
+            body = await request.aread()
+            try:
+                data = json.loads(body)
+            except ValueError:
+                data = None
+            rule = self._policy.get(str(data.get("model") or "")) if isinstance(data, dict) else None
+            if rule is not None:
+                dropped = [key for key in rule["drop_params"] if key in data]
+                for key in dropped:
+                    data.pop(key)
+                replaced = []
+                for key, mapping in rule["replace_values"].items():
+                    value = data.get(key)
+                    if isinstance(value, (str, int, float, bool)) and value in mapping:
+                        data[key] = mapping[value]
+                        replaced.append(key)
+                messages = data.get("messages")
+                if (
+                    rule["end_with_user"]
+                    and isinstance(messages, list)
+                    and messages
+                    and isinstance(messages[-1], dict)
+                    and messages[-1].get("role") == "assistant"
+                    and not messages[-1].get("tool_calls")
+                ):
+                    messages.append({"role": "user", "content": rule["end_with_user"]})
+                    replaced.append("messages")
+                headers = request.headers.copy()
+                headers.update(rule["headers"])
+                content = json.dumps(data).encode("utf-8") if dropped or replaced else body
+                headers["content-length"] = str(len(content))
+                request = httpx.Request(
+                    request.method,
+                    request.url,
+                    headers=headers,
+                    content=content,
+                    extensions=request.extensions,
+                )
+        return await self._inner.handle_async_request(request)
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
+
+
 def build_llm_async_client(stage: StageConfig, *, pooled: bool) -> httpx.AsyncClient | None:
     """Build the httpx.AsyncClient passed to ``AsyncOpenAI(http_client=...)``.
 
@@ -127,6 +238,8 @@ def build_llm_async_client(stage: StageConfig, *, pooled: bool) -> httpx.AsyncCl
         max_connections=_HTTPX_MAX_CONNECTIONS,
     )
 
+    # read before the try below: a malformed policy must fail loudly, not fall back to the SDK client
+    policy = request_policy_for_stage(stage)
     try:
         transport = httpx.AsyncHTTPTransport(
             retries=_HTTPX_TRANSPORT_RETRIES,
@@ -135,7 +248,7 @@ def build_llm_async_client(stage: StageConfig, *, pooled: bool) -> httpx.AsyncCl
             proxy=proxy,
         )
         client_kwargs: dict[str, Any] = {
-            "transport": transport,
+            "transport": _RequestPolicyTransport(transport, policy) if policy else transport,
             "timeout": timeout,
         }
         return httpx.AsyncClient(**client_kwargs)
