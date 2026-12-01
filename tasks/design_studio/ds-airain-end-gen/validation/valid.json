@@ -1,0 +1,21 @@
+{
+ "name": "valid_world_lit_code",
+ "steps": [
+  {
+   "op": "load",
+   "as": "world",
+   "src": "group:world"
+  },
+  {
+   "op": "load",
+   "as": "ui",
+   "src": "group:ui"
+  },
+  {
+   "op": "script",
+   "as": "lit",
+   "code": "import numpy as np\nfrom PIL import Image\nw = layers['world'].convert('RGB')\nW, H = w.size\na = np.asarray(w).astype(float)\n# the veil of base 49 (#0d1630 at 0.70) made lighter (0.52) and lifted toward the player's side (the bottom)\nveil = np.array([13, 22, 48], float)\nyy = np.linspace(0, 1, H)[:, None, None]\nop = 0.62 - 0.18 * np.clip((yy - 0.45) / 0.45, 0, 1)\na = a * (1 - op) + veil * op\nout = Image.fromarray(np.clip(a, 0, 255).astype('uint8')).convert('RGBA')\nout.alpha_composite(layers['ui'])"
+  }
+ ],
+ "final": "lit"
+}

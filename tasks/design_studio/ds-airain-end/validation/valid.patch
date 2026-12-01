@@ -1,0 +1,19 @@
+--- a/ds_engine/templates/_duel_endcomp.py
++++ b/ds_engine/templates/_duel_endcomp.py
+@@ -58,6 +58,7 @@
+                        # on production 48: « le plateau ne montre que les tours bleues »); a plan without its stage
+                        # document keeps "top"
+ PLACE_GAP = 0.012   # HALF "tint": the toned half's corner radius (share of the width) and its opacity
++VEIL = 0.55             # the end's veil over the world (None = the kit's R1_DIM)
+ BAND = "spread"        # (delivered "spread": J3 6.22 against O2 5.56) "one" with POLISH: the rewards' band under the title: "line" (J2's O2) or "spread" (the band the
+                        # joint plate's width, one equal column per reward, picture and words larger: J2's tells on O2's
+                        # band « textes minuscules », « tassés à gauche, grand vide à droite »)
+@@ -188,7 +189,7 @@
+         a_out, a_in = SCENE_VEIL
+         sh.img("veil", EK.stage_light(sh.out, cx, cy, rx, ry, a_out, a_in, SK.get("veil_deep")), [0, 0, 1, 1], fit="stretch", role="scene")
+     else:
+-        sh.shape("dim", [0, 0, 1, 1], SK.get("veil"), opacity=EK.R1_DIM)
++        sh.shape("dim", [0, 0, 1, 1], SK.get("veil"), opacity=EK.R1_DIM if VEIL is None else VEIL)
+ 
+ 
+ def _title(sh, project: dict, screen: dict) -> None:

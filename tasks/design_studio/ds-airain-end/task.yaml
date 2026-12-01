@@ -1,0 +1,26 @@
+id: ds-airain-end
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/candidate.patch
+  kind: unified_diff
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the duel-end code search (lane dend7, built by setup_end.py)
+  path: /var/lib/openbot/work/scienceflow/dend7/ds-airain-end/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # contract + 31 composes in process (4 projects in parallel, ~3-5 min) + originality (up to 3 x 3 calls) + judge5 block
+  # (2 x 5 runs x up to 26 files = 260 calls) + one analyst pass (3 calls): about 8-18 minutes
+  timeout_sec: 1700
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.patch
+  invalid_artifact: validation/invalid.patch
+# Machine settings (assets, layers, groups, fonts, guards, caps, judge) in task_config.json, root-owned; no key or token here.

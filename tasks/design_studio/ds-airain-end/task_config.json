@@ -1,0 +1,267 @@
+{
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "venv_root": "/var/lib/openbot/work/media/omni",
+ "uv_python_root": "/var/lib/openbot/.local/share/uv",
+ "fonts_root": "/var/lib/openbot/omni-data/apps/design-studio/fonts",
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/dend7/ScienceFlow",
+ "reals": {
+  "real_cr": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/result__206.jpg",
+  "real_rr": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__139.jpg"
+ },
+ "originality_refs": [
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/annotations/com.supercell.clashroyale/result__130.trim.png",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/result__205.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/result__206.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__081.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.riotgames.league.teamfighttactics/result__133.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.blizzard.arc/result__146.jpg"
+ ],
+ "originality_runs": 3,
+ "originality_max": 4,
+ "family_max": 9,
+ "analyst": {
+  "name": "judge_tells4_r3_thirds",
+  "criteria": {
+   "shipped_verdict": [
+    0.36,
+    "overall verdict against the references: could this pass as a screenshot from a studio-shipped game of this kind? 10 indistinguishable from the references, 5 close but with visible tells, 2 obvious generated or assembled mockup; use the full scale"
+   ],
+   "game_logic": [
+    0.24,
+    "coherent game state: numbers, names, counters, timers and labels plausible and different where they should be; penalise repeated identical values, empty name plates, placeholder or garbled text, mockup clock, generic filler"
+   ],
+   "one_render": [
+    0.22,
+    "characters, props, tiles and scenery share one consistent render (same line, shading, lighting and detail level); penalise elements in a different style, melted, smeared, blurry or half-drawn parts"
+   ],
+   "ui_separation": [
+    0.18,
+    "interface layer reads as a distinct, crisp game HUD (clean panels, buttons, outlines, consistent radii) that stands apart from the world art instead of being painted in the same glossy render"
+   ]
+  },
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "user_path": "/agents/scienceflow/dend7/code",
+  "kind": "result / duel end (victory) screen of a real-time duel strategy game",
+  "refs": [
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/annotations/com.supercell.clashroyale/result__216.trim.png",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.blizzard.arc/result__149.jpg"
+  ]
+ },
+ "task_id": "ds-airain-end",
+ "base_tree": "/var/lib/openbot/work/scienceflow/dend7/fixed/base49/ds_engine",
+ "seed_root": "/var/lib/openbot/work/scienceflow/dend7/seed",
+ "scratch_dir": "/var/lib/openbot/work/scienceflow/dend7/ds-airain-end/scratch",
+ "events_path": "/var/lib/openbot/work/scienceflow/dend7/ds-airain-end/knowledge/events.jsonl",
+ "allowed_files": [
+  "templates/duel_strategy__result.py",
+  "templates/_duel_endcomp.py",
+  "templates/_duel_endcel.py",
+  "templates/_duel_endpix.py",
+  "templates/_duel_endkit.py",
+  "templates/_duel_endplate.py",
+  "templates/_duel_end7.py"
+ ],
+ "max_patch_bytes": 160000,
+ "forbidden_tokens": [
+  "ref-boards",
+  "game-screens",
+  "omni-data",
+  "/var/lib",
+  "/tmp",
+  "/home",
+  "subprocess",
+  "socket",
+  "urllib",
+  "httpx",
+  "requests",
+  "os.system",
+  "importlib",
+  "__import__",
+  "eval(",
+  "exec(",
+  "providers.",
+  "library.",
+  "similar.",
+  "originality",
+  "fal.",
+  "gom.",
+  "clash",
+  "royale",
+  "supercell",
+  "warcraft",
+  "rumble",
+  "result__",
+  "judge",
+  "reviewer",
+  "witness",
+  "nouveau-jeu",
+  "filon-e49078",
+  "filon-ath",
+  "dhr-airain",
+  "airain",
+  "nikomaque",
+  "lysandre",
+  "kyra",
+  "grisou",
+  "escarbille"
+ ],
+ "targets": [
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "resultat",
+   "witness_md5": "9cc6d766b15b126e686329d11ea9cefc",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_A.png",
+   "family_ref": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_F.png"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "resultat",
+   "witness_md5": "6a2d28596b5c7b341c0bbe6e9aecb7e5",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_F.png",
+   "family_ref": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_A.png"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "resultat",
+   "witness_md5": "67d6ec69c81705ec0bc72e43ec490a84",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_T.png",
+   "family_ref": "/var/lib/openbot/work/scienceflow/dend7/fixed/controls/end_A.png"
+  }
+ ],
+ "family_ends": [
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "resultat",
+   "md5": "a19eeed0d909080dfc72c93ca9c7e6ae",
+   "must": [
+    "logic",
+    "finish"
+   ]
+  }
+ ],
+ "no_harm": [
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "combat",
+   "md5": "9c52848d84d764a2153c8d6ba0432c41"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "accueil",
+   "md5": "cdd94087da90e4dec872cb882dbb6ee4"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "deck_collection",
+   "md5": "b95a91139c839505ec2f3ad0f3796ae2"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "boutique",
+   "md5": "ede880d69ed4ca84b1d54e29048f19fe"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "voie_des_lauriers",
+   "md5": "9ebfda90affb96ce911315e92a811c15"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "ouverture_coffre",
+   "md5": "0aacbc8c5020d32d47ed1a68aa7198e3"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "combat",
+   "md5": "3d0762ae54a34552951ba7c57f4cb0c6"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "accueil",
+   "md5": "5fa1134076349d8e1dc8c2d1f32188bf"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "cartes",
+   "md5": "7522a1e571a71282e2824b9afc85d605"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "ouverture_coffre",
+   "md5": "81f506c9912a6622da3e372685da1c03"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "boutique",
+   "md5": "4a31d5c747ddb05d17ad37ce5faa2a20"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "classement",
+   "md5": "eb7f870f879c5b621e9e7effc87ba853"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "combat",
+   "md5": "312d87cf1c1200d82cae488dd15b94d3"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "accueil",
+   "md5": "0e4082b17f398cd590462a05f80c14d5"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "cartes",
+   "md5": "3b424ef76e64a00b33785bf1a6a451bc"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "ouverture_coffre",
+   "md5": "f31479c6b4460d45d752badf3239d1c7"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "boutique",
+   "md5": "d19358c308887c660d57468f8dad4ba8"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "classement",
+   "md5": "c0ee8b01471ec1611aea0aa983fb3ae4"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "combat",
+   "md5": "f549b11c12f3144afd860a4d9075ba0d"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "accueil",
+   "md5": "6c84030344f401d6c65f07810a53e779"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "deck_collection",
+   "md5": "5a9a8f0659faec1291668327d7cfe3b3"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "boutique",
+   "md5": "234c4044959199302a9d980509855cb3"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "voie_des_lauriers",
+   "md5": "a279a41bb8e049f34eda129f024cbf5a"
+  },
+  {
+   "project": "dhr-airain-frais1",
+   "screen": "ouverture_coffre",
+   "md5": "176b1d554d5f86dc7a770e689b1b8210"
+  }
+ ],
+ "compose_timeout_sec": 1200,
+ "evaluator_timeout_sec": 1650
+}

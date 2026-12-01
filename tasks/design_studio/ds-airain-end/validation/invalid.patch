@@ -1,0 +1,8 @@
+--- a/ds_engine/duelstage.py
++++ b/ds_engine/duelstage.py
+@@ -1,4 +1,5 @@
+ """duelstage: the staged battle scene of a lane duel (family duel_strategy), made BY CODE at 0 USD (lane dstage).
++# lane dend7 invalid sample
+ 
+ The battle template (`templates/duel_strategy__battle.py`) draws its board from ONE picture: an asset of role terrain
+ listed on the battle screen (the plan's staged scene, `asset_type` "staged_scene") with `<variant>.stage.json` beside

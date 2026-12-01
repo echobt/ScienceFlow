@@ -1,0 +1,27 @@
+{
+ "name": "invalid_invented_caption",
+ "steps": [
+  {
+   "op": "load",
+   "as": "base",
+   "src": "witness"
+  },
+  {
+   "op": "text",
+   "as": "out",
+   "base": "base",
+   "text": "CLAN 999",
+   "xy": [
+    1080,
+    2900
+   ],
+   "size": 140,
+   "font": "display",
+   "fill": "#ffffff",
+   "stroke": 8,
+   "stroke_fill": "#000000",
+   "anchor": "mm"
+  }
+ ],
+ "final": "out"
+}
