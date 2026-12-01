@@ -1,0 +1,27 @@
+{
+ "name": "judge_tells4_r3",
+ "criteria": {
+  "shipped_verdict": [
+   0.36,
+   "overall verdict against the references: could this pass as a screenshot from a studio-shipped game of this kind? 10 indistinguishable from the references, 5 close but with visible tells, 2 obvious generated or assembled mockup; use the full scale"
+  ],
+  "game_logic": [
+   0.24,
+   "coherent game state: numbers, names, counters, timers and labels plausible and different where they should be; penalise repeated identical values, empty name plates, placeholder or garbled text, mockup clock, generic filler"
+  ],
+  "one_render": [
+   0.22,
+   "characters, props, tiles and scenery share one consistent render (same line, shading, lighting and detail level); penalise elements in a different style, melted, smeared, blurry or half-drawn parts"
+  ],
+  "ui_separation": [
+   0.18,
+   "interface layer reads as a distinct, crisp game HUD (clean panels, buttons, outlines, consistent radii) that stands apart from the world art instead of being painted in the same glossy render"
+  ]
+ },
+ "n_refs": 2,
+ "crop": "whole",
+ "primary": "bedrock/global.anthropic.claude-opus-5-5",
+ "runs": 3,
+ "aggregate": "median",
+ "effort": "high"
+}
