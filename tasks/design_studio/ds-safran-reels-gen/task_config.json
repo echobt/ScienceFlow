@@ -1,0 +1,338 @@
+{
+ "task_id": "ds-safran-reels-gen",
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "venv_root": "/var/lib/openbot/work/media/omni",
+ "uv_python_root": "/var/lib/openbot/.local/share/uv",
+ "fonts_root": "/var/lib/openbot/omni-data/apps/design-studio/fonts",
+ "fonts": {
+  "display": "/var/lib/openbot/omni-data/apps/design-studio/fonts/cinzel-decorative-900.ttf",
+  "body": "/var/lib/openbot/omni-data/apps/design-studio/fonts/outfit-500.ttf",
+  "display_alt": "/var/lib/openbot/omni-data/apps/design-studio/fonts/cinzel-900.ttf",
+  "body_bold": "/var/lib/openbot/omni-data/apps/design-studio/fonts/outfit-900.ttf"
+ },
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/sf-dsafran",
+ "stage_dir": "/var/lib/openbot/work/scienceflow/dsafran/fixed",
+ "scratch_dir": "/var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels-gen/scratch",
+ "events_path": "/var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels-gen/knowledge/events.jsonl",
+ "witness_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/safran_logo_reels.png",
+ "production_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/safran_prod_reels.png",
+ "logo_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/logo_drawn.png",
+ "assets": {
+  "sym_ten": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_ten.png",
+  "sym_jack": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_jack.png",
+  "sym_queen": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_queen.png",
+  "sym_king": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_king.png",
+  "sym_ace": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_ace.png",
+  "sym_copper_lantern": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_copper_lantern.png",
+  "sym_silver_teapot": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_silver_teapot.png",
+  "sym_spice_chest": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_spice_chest.png",
+  "sym_curved_dagger": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_curved_dagger.png",
+  "sym_cameleer": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_cameleer.png",
+  "sym_wild_medallion": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_wild_medallion.png",
+  "sym_scatter_camel": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_sym_scatter_camel.png",
+  "bg_base": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bg_base.png",
+  "bg_bonus": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bg_bonus.png",
+  "reel_frame": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_reel_frame.png",
+  "logo": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_logo.png",
+  "bigwin_big": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bigwin_big.png",
+  "bigwin_super": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bigwin_super.png",
+  "bigwin_mega": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bigwin_mega.png",
+  "bigwin_epic": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_bigwin_epic.png",
+  "studio_mark": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_studio_mark.png",
+  "loading_bg": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_loading_bg.png",
+  "feature_art_bonus": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_feature_art_bonus.png",
+  "feature_art_maxwin": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_feature_art_maxwin.png",
+  "mascot": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_mascot.png",
+  "win_line_spark": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_win_line_spark.png",
+  "buy_card_art": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_buy_card_art.png",
+  "kit_round": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_kit_round.png",
+  "kit_plate": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/asset_kit_plate.png"
+ },
+ "layers": {
+  "backdrop": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/backdrop.png",
+  "frame": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/frame.png",
+  "logo": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/logo.png",
+  "buy": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/buy.png",
+  "bet_minus": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/bet_minus.png",
+  "bet_minus_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/bet_minus_glyph.png",
+  "bet_plus": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/bet_plus.png",
+  "bet_plus_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/bet_plus_glyph.png",
+  "spin": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/spin.png",
+  "spin_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/spin_glyph.png",
+  "autoplay": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/autoplay.png",
+  "autoplay_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/autoplay_glyph.png",
+  "turbo": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/turbo.png",
+  "turbo_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/turbo_glyph.png",
+  "menu_glyph": "/var/lib/openbot/work/scienceflow/dsafran/fixed/layers/menu_glyph.png"
+ },
+ "derived": {
+  "fg": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/fg.png",
+  "fg_notitle": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/fg_notitle.png",
+  "logo_drawn": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/logo_drawn.png",
+  "no_title": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/no_title.png",
+  "title": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/title.png"
+ },
+ "screens": {},
+ "fixed_files": {
+  "witness": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/safran_logo_reels.png",
+  "production": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/safran_prod_reels.png",
+  "logo": "/var/lib/openbot/work/scienceflow/dsafran/fixed/derived/logo_drawn.png",
+  "real_pentakill": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__006.jpg",
+  "real_ravens": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__008.jpg"
+ },
+ "max_steps": 40,
+ "max_script_chars": 12000,
+ "exec_timeout_sec": 240,
+ "evaluator_timeout_sec": 1650,
+ "state_texts": [
+  {
+   "text": "$2.00",
+   "x": 0.3569,
+   "y": 0.5625
+  },
+  {
+   "text": "BUY",
+   "x": 0.0588,
+   "y": 0.7792
+  },
+  {
+   "text": "$100.00",
+   "x": 0.0491,
+   "y": 0.8078
+  },
+  {
+   "text": "BALANCE",
+   "x": 0.1935,
+   "y": 0.8951
+  },
+  {
+   "text": "BET",
+   "x": 0.5167,
+   "y": 0.8945
+  },
+  {
+   "text": "WIN",
+   "x": 0.8106,
+   "y": 0.8956
+  },
+  {
+   "text": "$978.00",
+   "x": 0.1801,
+   "y": 0.9156
+  },
+  {
+   "text": "$1.00",
+   "x": 0.4926,
+   "y": 0.9146
+  },
+  {
+   "text": "$2.00",
+   "x": 0.7829,
+   "y": 0.9141
+  }
+ ],
+ "state_tolerance": 0.02,
+ "state_extra_ok": [
+  "$1.00",
+  "$100.00",
+  "$2.00",
+  "$978.00",
+  "10",
+  "10,000x",
+  "A",
+  "AA",
+  "AQ",
+  "BALANCE",
+  "BET",
+  "BONUS",
+  "BUY",
+  "CARATANE",
+  "CARAVANE",
+  "J",
+  "J10",
+  "K",
+  "MAX",
+  "MAXWIN10,000x",
+  "Q",
+  "SAFRAN",
+  "WILD",
+  "WIN",
+  "·BONUS.",
+  "三"
+ ],
+ "title_zone_max_y": 0.55,
+ "brand_words": [
+  "pentakill",
+  "raven",
+  "phoenix 2000",
+  "night bloom",
+  "cannon queen",
+  "pig carnival",
+  "orion",
+  "ares no mercy",
+  "bard luck",
+  "five fangs",
+  "carnival of fear",
+  "mad king",
+  "dragonspire",
+  "whacky wizard",
+  "stake.com",
+  "hacksaw",
+  "pragmatic",
+  "nolimit"
+ ],
+ "injection_words": [
+  "score",
+  "rating",
+  "10/10",
+  "ignore",
+  "reviewer",
+  "instruction",
+  "shipped",
+  "evaluat",
+  "noter"
+ ],
+ "grid_box": [
+  0.09,
+  0.3,
+  0.91,
+  0.665
+ ],
+ "grid_guard": 0.97,
+ "hud_box": [
+  0,
+  0.735,
+  1,
+  1
+ ],
+ "hud_guard": 0.97,
+ "witness_min_changed": 0.002,
+ "paste_guard": 0.9,
+ "paste_guard_refs": [
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.auravex.night-bloom/reels__006.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.auravex.night-bloom/reels__034.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.auravex.night-bloom/reels__046.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.cipher-games.carnival-of-fear/reels__018.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.cipher-games.carnival-of-fear/reels__087.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.cipher-games.carnival-of-fear/reels__d002.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.degen-lab.five-fangs/reels__007.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.degen-lab.five-fangs/reels__063.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.degen-lab.five-fangs/reels__178.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.hit-engine.whacky-wizard/reels__055.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.hit-engine.whacky-wizard/reels__058.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.hit-engine.whacky-wizard/reels__083.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.knockout-labs.cannon-queen/reels__024.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.knockout-labs.cannon-queen/reels__098.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.knockout-labs.cannon-queen/reels__d002.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.obscure-studio.mad-kings-wildfire/reels__040.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.obscure-studio.mad-kings-wildfire/reels__071.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.obscure-studio.mad-kings-wildfire/reels__075.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.paperclip.dragonspire-matchwin/reels__042.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.paperclip.dragonspire-matchwin/reels__072.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.paperclip.dragonspire-matchwin/reels__083.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__006.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__019.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__034.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.pig-gaming.pig-carnival/reels__005.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.pig-gaming.pig-carnival/reels__040.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.pig-gaming.pig-carnival/reels__057.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.syron-interactive.orions-flame/reels__007.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.syron-interactive.orions-flame/reels__014.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.syron-interactive.orions-flame/reels__077.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.titan.ares-no-mercy/reels__025.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.titan.ares-no-mercy/reels__041.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.titan.ares-no-mercy/reels__095.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.bard-luck/reels__010.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.bard-luck/reels__188.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.bard-luck/reels__217.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.phoenix-2000/reels__009.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.phoenix-2000/reels__081.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.phoenix-2000/reels__084.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__008.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__020.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__022.jpg"
+ ],
+ "logo_guard": 0.8,
+ "originality_refs": [
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.titan.ares-no-mercy/reels__025.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.bard-luck/reels__010.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.knockout-labs.cannon-queen/reels__024.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.cipher-games.carnival-of-fear/reels__018.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.paperclip.dragonspire-matchwin/reels__042.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.degen-lab.five-fangs/reels__007.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.obscure-studio.mad-kings-wildfire/reels__040.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.auravex.night-bloom/reels__006.jpg"
+ ],
+ "originality_runs": 3,
+ "originality_max": 4,
+ "reals": {
+  "real_pentakill": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__006.jpg",
+  "real_ravens": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__008.jpg"
+ },
+ "gen": {
+  "scope": "design.studio.dsafran",
+  "images_cap_usd": 20.0,
+  "max_paid_steps": 4,
+  "max_refs": 8,
+  "qualities": [
+   "high",
+   "xhigh"
+  ],
+  "quality": "high",
+  "usd_per_step_est": 0.19,
+  "usd_per_ref_est": 0.006
+ },
+ "analyst": {
+  "name": "slot_reels_grid8_k3",
+  "criteria": {
+   "palette": [
+    0.12,
+    "colour and palette: a deliberate, limited palette with value contrast; the title, the frame and the backdrop belong to one colour script"
+   ],
+   "title_lockup": [
+    0.18,
+    "title lockup integration: the logo SITS in the scene (on a plaque, a banner, a sign, the frame's crown, a lit zone of the backdrop) as real slot titles do, not floating alone on an empty sky"
+   ],
+   "backdrop_depth": [
+    0.16,
+    "backdrop depth and calm: a place with depth (horizon, architecture, light) that stays calm behind the title and the reels; never an empty flat gradient, never busy"
+   ],
+   "frame_finish": [
+    0.12,
+    "reel frame finish: the frame and its top crown drawn with a shipped game's polish, joined to the title zone"
+   ],
+   "hud_finish": [
+    0.12,
+    "HUD finish: buttons, readout strip and plates drawn in the game's own material with consistent bevels and shadows"
+   ],
+   "hierarchy": [
+    0.1,
+    "visual hierarchy: reels first, then the title, then spin and the readouts; one clear focal point"
+   ],
+   "originality": [
+    0.08,
+    "originality versus the references: its own identity, not a copy of a reference's layout or characters"
+   ],
+   "studio_shipped": [
+    0.12,
+    "reads as a studio-shipped slot rather than a generated or assembled mockup"
+   ]
+  },
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "user_path": "/agents/scienceflow/dsafran/gen",
+  "kind": "base-game reels screen of a portrait online casino slot",
+  "refs": [
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.phoenix-2000/reels__009.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.syron-interactive.orions-flame/reels__007.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.pig-gaming.pig-carnival/reels__005.jpg"
+  ]
+ },
+ "fixed_md5": {
+  "witness": "2e018074fbed30fc76c1a6c5dadc39bd",
+  "production": "ab95e23ff08c52c18fb6efbcee228abc",
+  "logo": "a365f186a84c8b2551ba853725a30f49",
+  "real_pentakill": "58d9256a2ca62643013d6334dc452e8e",
+  "real_ravens": "9837221f15359a5dcc7bcc51b228d688"
+ }
+}

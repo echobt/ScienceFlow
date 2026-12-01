@@ -1,0 +1,26 @@
+id: ds-safran-reels-gen
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/recipe.json
+  kind: json
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the Safran reels generation search (built by _shared/build_slot_gen_feed.py)
+  path: /var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels-gen/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # recipe (sandboxed steps + at most 4 sunburst steps of ~90 s) + guards + originality (3 calls) + judge5 block
+  # (2 x 5 runs x 14 files = 140 calls) + one analyst call: about 6-14 minutes
+  timeout_sec: 1700
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.json
+  invalid_artifact: validation/invalid.json
+# Machine settings (layers, guards, caps, judge) in task_config.json, root-owned; no key or token here.

@@ -1,0 +1,45 @@
+--- a/ds_engine/templates/slot_casino__reels.py
++++ b/ds_engine/templates/slot_casino__reels.py
+@@ -824,6 +824,34 @@
+     return layers
+ 
+ 
++# ScienceFlow self-test sample: a calm, darker zone under a word-only title (the logo picture's opaque share under
++# TITLE_SHADE_FILL: a lockup with no object leaves the zone empty) on the reels screen, drawn by code. Off = today's bytes.
++TITLE_SHADE = True
++TITLE_SHADE_FILL = 0.42
++TITLE_SHADE_VERSION = 1
++
++
++def title_shade(layers: list[dict[str, Any]], files: dict[str, Path]) -> list[dict[str, Any]]:
++    if not TITLE_SHADE or "logo" not in files:
++        return layers
++    with Image.open(files["logo"]) as im:
++        fill = float((np.asarray(im.convert("RGBA"))[:, :, 3] > 16).mean())
++    if fill >= TITLE_SHADE_FILL:
++        return layers
++    out = config.ROOT / "glyphs" / f"title_shade_v{TITLE_SHADE_VERSION}.png"
++    if not out.is_file():
++        yy, xx = np.mgrid[0:600, 0:1080]
++        d = ((xx - 540) / 470.0) ** 2 + ((yy - 300) / 280.0) ** 2
++        a = (np.clip(1.15 - d, 0, 1) ** 1.5 * 110).astype(np.uint8)
++        im = Image.new("RGBA", (1080, 600), (8, 6, 18, 0))
++        im.putalpha(Image.fromarray(a, "L"))
++        save_cached(im, out)
++    i = next((k for k, l in enumerate(layers) if l.get("id") == "logo"), None)
++    if i is None:
++        return layers
++    return layers[:i] + [{"type": "image", "id": "title_shade", "file": str(out), "box": [0.04, 0.0, 0.92, 0.19], "fit": "stretch"}] + layers[i:]
++
++
+ def behind_frame(layers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+     """Move layers tagged role=behind_frame just under the frame layer (the frame bar covers their lower part)."""
+     back = [l for l in layers if l.get("role") == "behind_frame"]
+@@ -928,6 +956,7 @@
+     layers = reels_layers(project, files, s, grid, lit, "bg_base", missing, tones=tones, lift=BACKDROP_LIFT)
+     layers = win_marks(s, module, layers, lit, mo["count"], win, wins, project=project)
+     layers += top_layers(project, files, s, missing)
++    layers = title_shade(layers, files)
+     layers = behind_frame(layers)
+     layers += controls(files, s, module, bet)
+     layers += strip_layers(s, module, [("balance", "BALANCE", balance), ("bet", "BET", bet), ("win", "WIN", win)])

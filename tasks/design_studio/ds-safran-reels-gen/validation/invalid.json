@@ -1,0 +1,27 @@
+{
+ "name": "invalid_tagline",
+ "steps": [
+  {
+   "op": "load",
+   "as": "base",
+   "src": "witness"
+  },
+  {
+   "op": "text",
+   "as": "out",
+   "base": "base",
+   "text": "JACKPOT ROYAL 5000",
+   "xy": [
+    1080,
+    640
+   ],
+   "size": 90,
+   "font": "display",
+   "fill": "#f2c14e",
+   "stroke": 6,
+   "stroke_fill": "#1a0f08",
+   "anchor": "mm"
+  }
+ ],
+ "final": "out"
+}

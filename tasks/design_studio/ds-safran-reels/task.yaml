@@ -1,0 +1,26 @@
+id: ds-safran-reels
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/candidate.patch
+  kind: unified_diff
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the slot reels code search (built by setup_code.py)
+  path: /var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # contract + 36 composes in process (6 projects in parallel, ~2 min) + OCR + originality (3 x 3 calls) + judge5 block
+  # (2 x 5 runs x 30 files = 300 calls) + one analyst call: about 8-15 minutes
+  timeout_sec: 1700
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.patch
+  invalid_artifact: validation/invalid.patch
+# Machine settings (targets, no-harm, guards, judge) in task_config.json, root-owned; no key or token here.

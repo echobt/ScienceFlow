@@ -1,0 +1,481 @@
+{
+ "task_id": "ds-safran-reels",
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/sf-dsafran",
+ "base_tree": "/var/lib/openbot/work/scienceflow/dsafran/fixed/base49/ds_engine",
+ "seed_root": "/var/lib/openbot/omni-data/apps/ds-dev/dsafranw",
+ "scratch_dir": "/var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels/scratch",
+ "events_path": "/var/lib/openbot/work/scienceflow/dsafran/ds-safran-reels/knowledge/events.jsonl",
+ "allowed_files": [
+  "templates/slot_casino__reels.py",
+  "templates/slot_casino__loading.py",
+  "templates/slot_casino__win.py",
+  "templates/slot_title.py"
+ ],
+ "max_patch_bytes": 120000,
+ "forbidden_tokens": [
+  "ref-boards",
+  "game-screens",
+  "omni-data",
+  "/var/lib",
+  "/tmp",
+  "/home",
+  "subprocess",
+  "socket",
+  "urllib",
+  "httpx",
+  "requests",
+  "os.system",
+  "importlib",
+  "__import__",
+  "eval(",
+  "exec(",
+  "providers.",
+  "library.",
+  "similar.",
+  "originality",
+  "fal.",
+  "gom.",
+  "caravan",
+  "safran",
+  "aurora",
+  "aurore",
+  "rosee",
+  "rosée",
+  "serre",
+  "orchid",
+  "fjord",
+  "minuit",
+  "-sfx",
+  "8d8406",
+  "6b2a44",
+  "f4d8b9",
+  "pentakill",
+  "raven",
+  "phoenix",
+  "night bloom",
+  "cannon queen",
+  "pig carnival",
+  "orion",
+  "ares no",
+  "bard luck",
+  "five fangs",
+  "mad king",
+  "dragonspire",
+  "reviewer"
+ ],
+ "targets": [
+  {
+   "label": "safran",
+   "project": "caravan-logo-sfx",
+   "screen": "reels_base",
+   "witness_md5": "2e018074fbed30fc76c1a6c5dadc39bd",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/code_safran_reels.png",
+   "ocr_ok": [
+    "$1.00",
+    "$100.00",
+    "$2.00",
+    "$978.00",
+    "A",
+    "AA",
+    "AQ",
+    "BALANCE",
+    "BET",
+    "BONUS",
+    "BUY",
+    "CARATANE",
+    "J",
+    "J10",
+    "MAX",
+    "MAXWIN10,000x",
+    "SAFRAN",
+    "SCATTER",
+    "WILD",
+    "WIN",
+    "·BONUS.",
+    "三"
+   ],
+   "title_words": [
+    "CARAVANE",
+    "SAFRAN"
+   ],
+   "state_texts": [
+    {
+     "text": "$2.00",
+     "x": 0.3571,
+     "y": 0.5625
+    },
+    {
+     "text": "$100.00",
+     "x": 0.0491,
+     "y": 0.808
+    },
+    {
+     "text": "$978.00",
+     "x": 0.1804,
+     "y": 0.9158
+    },
+    {
+     "text": "$1.00",
+     "x": 0.4929,
+     "y": 0.9148
+    },
+    {
+     "text": "$2.00",
+     "x": 0.783,
+     "y": 0.9143
+    }
+   ]
+  },
+  {
+   "label": "aurora",
+   "project": "aurore-logo-sfx",
+   "screen": "reels_base",
+   "witness_md5": "861acf6f5443fbaa864d667900ee617c",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/code_aurora_reels.png",
+   "ocr_ok": [
+    "$1.00",
+    "$100.00",
+    "$4.00",
+    "$981.00",
+    "10",
+    "10QA1010",
+    "AURORA",
+    "BALANCE",
+    "BET",
+    "BONUS",
+    "BUY",
+    "HRN",
+    "K",
+    "KAQ",
+    "MAX",
+    "SCATTER",
+    "WILD",
+    "WIN",
+    "jJ",
+    "mAXWIN20.000x",
+    "三"
+   ],
+   "title_words": [
+    "AURORA",
+    "HORN"
+   ],
+   "state_texts": [
+    {
+     "text": "$100.00",
+     "x": 0.0509,
+     "y": 0.8065
+    },
+    {
+     "text": "$981.00",
+     "x": 0.1884,
+     "y": 0.9148
+    },
+    {
+     "text": "$1.00",
+     "x": 0.4991,
+     "y": 0.9158
+    },
+    {
+     "text": "$4.00",
+     "x": 0.7929,
+     "y": 0.9158
+    }
+   ]
+  },
+  {
+   "label": "rosee",
+   "project": "serre-logo-sfx",
+   "screen": "reels",
+   "witness_md5": "180750cf7c50caea23dae847d6fe4203",
+   "witness_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/code_rosee_reels.png",
+   "ocr_ok": [
+    "$1,958.00",
+    "$2.00",
+    "$200.00",
+    "$4.00",
+    "10",
+    "AA",
+    "BAA",
+    "BALANCE",
+    "BET",
+    "BONUS",
+    "BUY",
+    "J",
+    "KA",
+    "MAX",
+    "MAX WIN 10,000X",
+    "QJ",
+    "Rosee",
+    "SCATTER",
+    "WILD",
+    "WIN",
+    "deSMinuit",
+    "三",
+    "光"
+   ],
+   "title_words": [
+    "ROSEE",
+    "ROSÉE",
+    "DE",
+    "MINUIT"
+   ],
+   "state_texts": [
+    {
+     "text": "$200.00",
+     "x": 0.0464,
+     "y": 0.807
+    },
+    {
+     "text": "$1,958.00",
+     "x": 0.1688,
+     "y": 0.9148
+    },
+    {
+     "text": "$2.00",
+     "x": 0.492,
+     "y": 0.9138
+    },
+    {
+     "text": "$4.00",
+     "x": 0.7848,
+     "y": 0.9138
+    }
+   ]
+  }
+ ],
+ "no_harm": [
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "big_win",
+   "md5": "a134030335704bcac0c220ba9b20db53"
+  },
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "bonus_buy",
+   "md5": "9f359eb0bdd51feedbdce1cdabf9e841"
+  },
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "free_spins_bonus",
+   "md5": "37a0da2b47049d224d756b6f1519040f"
+  },
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "paytable_info",
+   "md5": "3c1c06e9d22c2840867ed4f4ca7a7154"
+  },
+  {
+   "project": "aurore-logo-sfx",
+   "screen": "big_win",
+   "md5": "789099b59609701b988495db6bd7dd8f"
+  },
+  {
+   "project": "aurore-logo-sfx",
+   "screen": "bonus_buy",
+   "md5": "e80519c7ccebe3228c3e57149a9ec4ce"
+  },
+  {
+   "project": "aurore-logo-sfx",
+   "screen": "free_spins_bonus",
+   "md5": "b7eaa56d96980e08a91818439703ffab"
+  },
+  {
+   "project": "aurore-logo-sfx",
+   "screen": "paytable_info",
+   "md5": "3c1c06e9d22c2840867ed4f4ca7a7154"
+  },
+  {
+   "project": "caravan-logo-sfx",
+   "screen": "big_win",
+   "md5": "a1bf9b76ec9e6238e75c5ac2f05268d3"
+  },
+  {
+   "project": "caravan-logo-sfx",
+   "screen": "bonus_buy",
+   "md5": "122cfe922bab66598b390defdaad0679"
+  },
+  {
+   "project": "caravan-logo-sfx",
+   "screen": "free_spins_bonus",
+   "md5": "031dee1150b1f8730e1ca7ba3f459c5a"
+  },
+  {
+   "project": "caravan-logo-sfx",
+   "screen": "paytable",
+   "md5": "171155207a939b8adccb458e7037175c"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "big_win",
+   "md5": "001bae8b845d9e287665cd8f64d4a0fe"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "bonus_buy",
+   "md5": "ca7762eb1a775a61565ae4e27cc7a895"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "free_spins_bonus",
+   "md5": "ba29267604e015df475c6a0249c8b128"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "paytable",
+   "md5": "171155207a939b8adccb458e7037175c"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "bonus",
+   "md5": "6b76cd2789888e3250d8896ffee381c8"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "buy",
+   "md5": "401c9e85ab22cc3311aad4a61011a3d8"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "paytable",
+   "md5": "fb1366f5d05beb49c9e5e2232e85bef6"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "win",
+   "md5": "421a3401e5aa700f63573c6636d96e8f"
+  },
+  {
+   "project": "serre-logo-sfx",
+   "screen": "bonus",
+   "md5": "9e180833b6c7f4aaeed23a358f704b2c"
+  },
+  {
+   "project": "serre-logo-sfx",
+   "screen": "buy",
+   "md5": "4084d03e22b6979bc36c3b357a983e1e"
+  },
+  {
+   "project": "serre-logo-sfx",
+   "screen": "paytable",
+   "md5": "fb1366f5d05beb49c9e5e2232e85bef6"
+  },
+  {
+   "project": "serre-logo-sfx",
+   "screen": "win",
+   "md5": "495b4f65b9ad1c2bda7600fb5908e107"
+  }
+ ],
+ "family_screens": [
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "loading_splash",
+   "md5": "be8a5eb57300e16aa0425b5bc1179ba2"
+  },
+  {
+   "project": "aurore-du-fjord-6b2a44",
+   "screen": "reels_base",
+   "md5": "eb1c751032617d7487515ad548975016"
+  },
+  {
+   "project": "aurore-logo-sfx",
+   "screen": "loading_splash",
+   "md5": "f1ab64a7bb9895c9386ad671fd01546d"
+  },
+  {
+   "project": "caravan-logo-sfx",
+   "screen": "loading",
+   "md5": "84d23977075c9c7add8bf9fe1207627f"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "loading",
+   "md5": "124856a81d859e1d3879303dcfc6a6b8"
+  },
+  {
+   "project": "caravanserail-8d8406",
+   "screen": "reels_base",
+   "md5": "ab95e23ff08c52c18fb6efbcee228abc"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "loading",
+   "md5": "878b463c21348f500f6165c971d59993"
+  },
+  {
+   "project": "serre-aux-orchidees-f4d8b9",
+   "screen": "reels",
+   "md5": "afe50a8c719db2e0cf48023df63f6f9c"
+  },
+  {
+   "project": "serre-logo-sfx",
+   "screen": "loading",
+   "md5": "4b935a8f37b4d143340e04fa2f6f30cd"
+  }
+ ],
+ "production_png": "/var/lib/openbot/work/scienceflow/dsafran/fixed/controls/safran_prod_reels.png",
+ "compose_timeout_sec": 1200,
+ "evaluator_timeout_sec": 1650,
+ "reals": {
+  "real_pentakill": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.phantom-interactive.pentakill/reels__006.jpg",
+  "real_ravens": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.valkyrie.ravens-revenge/reels__008.jpg"
+ },
+ "originality_refs": [
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.titan.ares-no-mercy/reels__025.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.bard-luck/reels__010.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.knockout-labs.cannon-queen/reels__024.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.cipher-games.carnival-of-fear/reels__018.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.paperclip.dragonspire-matchwin/reels__042.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.degen-lab.five-fangs/reels__007.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.obscure-studio.mad-kings-wildfire/reels__040.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.auravex.night-bloom/reels__006.jpg"
+ ],
+ "originality_runs": 3,
+ "originality_max": 4,
+ "analyst": {
+  "name": "slot_reels_grid8_k3",
+  "criteria": {
+   "palette": [
+    0.12,
+    "colour and palette: a deliberate, limited palette with value contrast; the title, the frame and the backdrop belong to one colour script"
+   ],
+   "title_lockup": [
+    0.18,
+    "title lockup integration: the logo SITS in the scene (on a plaque, a banner, a sign, the frame's crown, a lit zone of the backdrop) as real slot titles do, not floating alone on an empty sky"
+   ],
+   "backdrop_depth": [
+    0.16,
+    "backdrop depth and calm: a place with depth (horizon, architecture, light) that stays calm behind the title and the reels; never an empty flat gradient, never busy"
+   ],
+   "frame_finish": [
+    0.12,
+    "reel frame finish: the frame and its top crown drawn with a shipped game's polish, joined to the title zone"
+   ],
+   "hud_finish": [
+    0.12,
+    "HUD finish: buttons, readout strip and plates drawn in the game's own material with consistent bevels and shadows"
+   ],
+   "hierarchy": [
+    0.1,
+    "visual hierarchy: reels first, then the title, then spin and the readouts; one clear focal point"
+   ],
+   "originality": [
+    0.08,
+    "originality versus the references: its own identity, not a copy of a reference's layout or characters"
+   ],
+   "studio_shipped": [
+    0.12,
+    "reads as a studio-shipped slot rather than a generated or assembled mockup"
+   ]
+  },
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "user_path": "/agents/scienceflow/dsafran/code",
+  "kind": "base-game reels screen of a portrait online casino slot",
+  "refs": [
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.uppercut.phoenix-2000/reels__009.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.syron-interactive.orions-flame/reels__007.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/slot.pig-gaming.pig-carnival/reels__005.jpg"
+  ]
+ }
+}

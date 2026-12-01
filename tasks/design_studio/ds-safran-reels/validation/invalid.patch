@@ -1,0 +1,11 @@
+--- a/ds_engine/templates/slot_casino__reels.py
++++ b/ds_engine/templates/slot_casino__reels.py
+@@ -182,7 +182,7 @@
+ # paient que 1,00 $ pour une mise de 1,00 $, un gain peu crédible pour un symbole premium »). Both numbers are the
+ # plan's own paytable (lantern 4 = 1x, dagger 4 = 2x); only the choice of the moment was the template's.
+ # Off (False) = today's reading. A moment the reading above already finds is never changed (it runs first).
+-STATED_DIGITS = True
++STATED_DIGITS = True  # tuned for Caravane Safran's plan
+ _COUNT_WORDS = {"trois": 3, "quatre": 4, "cinq": 5, "three": 3, "four": 4, "five": 5}
+ 
+ 

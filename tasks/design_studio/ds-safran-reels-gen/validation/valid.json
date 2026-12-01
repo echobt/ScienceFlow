@@ -1,0 +1,21 @@
+{
+ "name": "valid_title_shadow_code",
+ "steps": [
+  {
+   "op": "load",
+   "as": "base",
+   "src": "derived:no_title"
+  },
+  {
+   "op": "load",
+   "as": "ti",
+   "src": "derived:title"
+  },
+  {
+   "op": "script",
+   "as": "out",
+   "code": "import numpy as np\nfrom PIL import Image, ImageFilter\nbase = layers['base'].convert('RGB')\nti = layers['ti']\nW, H = base.size\na = np.asarray(base).astype(float)\n# a calm darker zone behind the title: a soft elliptical shade (code, 0 USD)\nyy, xx = np.mgrid[0:H, 0:W]\nd = ((xx - W / 2) / (0.42 * W)) ** 2 + ((yy - 0.075 * H) / (0.085 * H)) ** 2\nshade = 1 - 0.35 * np.clip(1.2 - d, 0, 1)\na = a * shade[..., None]\nim = Image.fromarray(np.clip(a, 0, 255).astype('uint8')).convert('RGBA')\n# a soft drop shadow under the title, then the title itself unchanged\nal = ti.getchannel('A').filter(ImageFilter.GaussianBlur(18))\nsh = Image.new('RGBA', ti.size, (10, 6, 20, 0)); sh.putalpha(al.point(lambda v: int(v * 0.7)))\nim.alpha_composite(sh, (0, 14))\nim.alpha_composite(ti)\nout = im.convert('RGB')"
+  }
+ ],
+ "final": "out"
+}
