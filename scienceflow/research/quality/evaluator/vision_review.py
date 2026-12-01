@@ -97,6 +97,7 @@ class VisionReviewer:
     retries: int = 6
     parallel: int = 8
     max_tokens: int = 4000
+    effort: str = "high"
     log_path: Path | None = None
 
     @classmethod
@@ -114,7 +115,7 @@ class VisionReviewer:
         last = ""
         for model in [m for m in (self.primary, self.fallback) if m]:
             for attempt in range(self.retries):
-                body = {"model": model, "max_tokens": self.max_tokens, "reasoning": {"effort": "high"},
+                body = {"model": model, "max_tokens": self.max_tokens, "reasoning": {"effort": self.effort},
                         "messages": [{"role": "user", "content": parts}]}
                 started = time.time()
                 try:
@@ -124,9 +125,11 @@ class VisionReviewer:
                         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
                     data = r.json()
                     answer = extract_json(data["choices"][0]["message"].get("content") or "")
+                    usage = data.get("usage") or {}
                     return {"answer": answer, "asked": model, "answered_by": str(data.get("model") or "?"),
                             "request_id": r.headers.get("x-request-id", ""), "seconds": round(time.time() - started, 1),
-                            "fallback_used": model != self.primary}
+                            "fallback_used": model != self.primary,
+                            "tokens": [usage.get("prompt_tokens"), usage.get("completion_tokens")]}
                 except Exception as e:  # noqa: BLE001 - retried, then reported in the result
                     last = f"{type(e).__name__}: {e}"[:240]
                     time.sleep(min(2 * (attempt + 1), 15) + random.random() * 2)
