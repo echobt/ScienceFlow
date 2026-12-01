@@ -1,0 +1,220 @@
+{
+ "task_id": "ds-airain-home",
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/ScienceFlow",
+ "base_tree": "/var/lib/openbot/work/scienceflow/ds-fixed/base46/ds_engine",
+ "seed_root": "/var/lib/openbot/omni-data/apps/ds-dev/sflowe",
+ "scratch_dir": "/var/lib/openbot/work/scienceflow/ds-airain-home/scratch",
+ "events_path": "/var/lib/openbot/work/scienceflow/ds-airain-home/knowledge/events.jsonl",
+ "witness_png": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/today_accueil.png",
+ "allowed_files": [
+  "templates/duel_strategy__home.py",
+  "templates/_duel_homekit.py",
+  "templates/_duel_home3.py",
+  "templates/_duel_heroview.py"
+ ],
+ "max_patch_bytes": 120000,
+ "forbidden_tokens": [
+  "ref-boards",
+  "game-screens",
+  "omni-data",
+  "/var/lib",
+  "/tmp",
+  "/home",
+  "subprocess",
+  "socket",
+  "urllib",
+  "httpx",
+  "requests",
+  "os.system",
+  "importlib",
+  "__import__",
+  "eval(",
+  "exec(",
+  "providers",
+  "library.",
+  "similar.",
+  "originality",
+  "fal.",
+  "gom.",
+  "clash",
+  "royale",
+  "supercell",
+  "my defense",
+  "home__0",
+  "judge",
+  "reviewer",
+  "witness",
+  "real_cr",
+  "real_md",
+  "pick_v8"
+ ],
+ "target": {
+  "project": "nouveau-jeu-562891",
+  "screen": "accueil",
+  "witness_md5": "cdd94087da90e4dec872cb882dbb6ee4"
+ },
+ "no_harm": [
+  {
+   "project": "filon-ath-essai",
+   "screen": "accueil",
+   "md5": "f15258ae5e614ebfbc86435628dd5569"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "boutique",
+   "md5": "d19358c308887c660d57468f8dad4ba8"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "cartes",
+   "md5": "3b424ef76e64a00b33785bf1a6a451bc"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "classement",
+   "md5": "c0ee8b01471ec1611aea0aa983fb3ae4"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "combat",
+   "md5": "312d87cf1c1200d82cae488dd15b94d3"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "ouverture_coffre",
+   "md5": "f31479c6b4460d45d752badf3239d1c7"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "resultat",
+   "md5": "ee587ba07355e88d720b7b3c3ca44502"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "accueil",
+   "md5": "ec9854ef512183d71f8c33747462041d"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "boutique",
+   "md5": "4a31d5c747ddb05d17ad37ce5faa2a20"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "cartes",
+   "md5": "7522a1e571a71282e2824b9afc85d605"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "classement",
+   "md5": "eb7f870f879c5b621e9e7effc87ba853"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "combat",
+   "md5": "3d0762ae54a34552951ba7c57f4cb0c6"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "ouverture_coffre",
+   "md5": "81f506c9912a6622da3e372685da1c03"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "resultat",
+   "md5": "b84203fbac6358307f7725a3cbe6a08c"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "boutique",
+   "md5": "ede880d69ed4ca84b1d54e29048f19fe"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "combat",
+   "md5": "9c52848d84d764a2153c8d6ba0432c41"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "deck_collection",
+   "md5": "b95a91139c839505ec2f3ad0f3796ae2"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "ouverture_coffre",
+   "md5": "0aacbc8c5020d32d47ed1a68aa7198e3"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "resultat",
+   "md5": "471f96a07fcf95918b352ce4d83c7e16"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "voie_des_lauriers",
+   "md5": "9ebfda90affb96ce911315e92a811c15"
+  }
+ ],
+ "finish_issues_max": 7,
+ "compose_timeout_sec": 900,
+ "evaluator_timeout_sec": 1450,
+ "paste_guard": 0.9,
+ "controls": {
+  "real_cr": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/real_cr_home021.jpg",
+  "real_md": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/real_md_home058.jpg",
+  "pick_v8": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/pick_v8.png"
+ },
+ "reviewer": {
+  "primary": "bedrock/global.anthropic.claude-fable-5-2",
+  "fallback": "bedrock/global.anthropic.claude-opus-5-5",
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "runs": 5,
+  "parallel": 8,
+  "prompt": "You are an art director and you review ONE image: a screen of a mobile game. Decide whether it is a screenshot of a game that a professional studio has shipped on the app stores, or a mockup produced by an image generation model or assembled from generated art. Judge only the visual craft: the colour choices, the interface design, the character and object design, the consistency between elements, the typography, and whether every label, number and state makes sense. Ignore window frames, emulator bars, device status bars and compression. Score from 0 to 10: 10 = certainly shipped, 5 = cannot tell, 0 = certainly generated. Give the three strongest visual tells for your score, in French, each under 22 words, each naming the exact element it is about (which panel, which character, which colour). Answer JSON only: {\"score\": 0, \"verdict\": \"studio|generated\", \"tells\": [\"\", \"\", \"\"]}"
+ },
+ "images_cap_usd": 0,
+ "knowledge": {
+  "method_md": "/var/lib/openbot/work/scienceflow/ds-knowledge/METHOD.md",
+  "merge_notes_md": "/var/lib/openbot/work/scienceflow/ds-knowledge/MERGE_NOTES.md",
+  "method_patterns": [
+   "accueil",
+   "\\bhome\\b",
+   "jumeaux|twins",
+   "10\\.1 |10\\.2 |10\\.9 |10\\.18|10\\.24"
+  ],
+  "method_max_chars": 60000,
+  "merge_entries": 4,
+  "lane_reports": [
+   "/var/lib/openbot/work/scienceflow/ds-knowledge/lanes/dhome.md",
+   "/var/lib/openbot/work/scienceflow/ds-knowledge/lanes/dhome2.md",
+   "/var/lib/openbot/work/scienceflow/ds-knowledge/lanes/dhome3.md",
+   "/var/lib/openbot/work/scienceflow/ds-knowledge/lanes/dhomeown.md",
+   "/var/lib/openbot/work/scienceflow/ds-knowledge/lanes/dhomefield.md"
+  ],
+  "annotations_root": "/var/lib/openbot/omni-data/ref-boards/game-screens/annotations",
+  "real_screens": [
+   {
+    "game": "Clash Royale",
+    "package": "com.supercell.clashroyale",
+    "image": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__005.jpg"
+   },
+   {
+    "game": "Clash Royale",
+    "package": "com.supercell.clashroyale",
+    "image": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__036.jpg"
+   },
+   {
+    "game": "Royal Dice",
+    "package": "com.percent.royaldice",
+    "image": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.percent.royaldice/home__m042.jpg"
+   },
+   {
+    "game": "Rumble Stars",
+    "package": "com.frogmind.rumblestars",
+    "image": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.frogmind.rumblestars/home__m241.jpg"
+   }
+  ],
+  "today_score": "3.15 (twins 3.0-3.5)"
+ }
+}

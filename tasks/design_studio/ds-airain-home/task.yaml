@@ -1,0 +1,26 @@
+id: ds-airain-home
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/candidate.patch
+  kind: unified_diff
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # the knowledge feed (built by _shared/build_feed.py), linked read-only into each worker as dataset/
+  path: /var/lib/openbot/work/scienceflow/ds-airain-home/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # compose of the target + 20 no-harm screens (about 4 min) + the blind reviewer block (about 2-6 min)
+  timeout_sec: 1500
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.patch
+  invalid_artifact: validation/invalid.patch
+# The task's machine settings (paths on astra, reviewer, controls, budgets) live in task_config.json next to this
+# file; no key or token is ever written here (the reviewer reads the gateway key from omo's models.json at call time).

@@ -1,0 +1,8 @@
+--- a/ds_engine/screenspec.py
++++ b/ds_engine/screenspec.py
+@@ -1233,3 +1233,5 @@
+     return {"file": str(out), "w": result["w"], "h": result["h"], "spec": spec,
+             "problems": [en for en, _ in probs], "problems_fr": [fr for _, fr in probs], "finish": fin,
+             "rounds": rounds, "warnings": result["warnings"]}
++
++# not allowed

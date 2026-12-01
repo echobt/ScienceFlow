@@ -1,0 +1,11 @@
+--- a/ds_engine/templates/duel_strategy__home.py
++++ b/ds_engine/templates/duel_strategy__home.py
+@@ -70,7 +70,7 @@
+ # home writes no trophy number at all (the ribbon only). S2b ("emblem", no trophy line), cycle c5: Airain 2.91
+ # against S2's 3.14, Filon 3.06 against 3.08: not kept.
+ PROFILE_AVATAR = "sprite"
+-TROPHY_LINE = True
++TROPHY_LINE = False
+ # lane dhome2 (waves/dhome2-w1/dhome2.md): the home REBUILT WHOLE from the measures of the 19 real portrait duel homes
+ # of the library (section 2): REBUILD True draws `_rebuild`, the structure the real homes share; each part has its own
+ # switch, so the rebuilt home can be judged with one part turned off at a time (the ablation):
