@@ -166,46 +166,30 @@
   "pick_v8": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/pick_v8.png"
  },
  "reviewer": {
-  "name": "grid8_k2_whole_r2",
+  "name": "judge_tells4_r3",
   "criteria": {
-   "palette": [
-    0.12,
-    "colour and palette: a deliberate, limited palette, value contrast, saturation control, light"
+   "shipped_verdict": [
+    0.36,
+    "overall verdict against the references: could this pass as a screenshot from a studio-shipped game of this kind? 10 indistinguishable from the references, 5 close but with visible tells, 2 obvious generated or assembled mockup; use the full scale"
    ],
-   "hierarchy": [
-    0.14,
-    "visual hierarchy: one clear focal point and primary action, then secondary, then tertiary"
+   "game_logic": [
+    0.24,
+    "coherent game state: numbers, names, counters, timers and labels plausible and different where they should be; penalise repeated identical values, empty name plates, placeholder or garbled text, mockup clock, generic filler"
    ],
-   "hud_finish": [
-    0.16,
-    "HUD and interface finish: panels, buttons, bars, icons, counters drawn with a shipped game's polish (bevels, shadows, consistent corner radii, pixel-clean edges)"
+   "one_render": [
+    0.22,
+    "characters, props, tiles and scenery share one consistent render (same line, shading, lighting and detail level); penalise elements in a different style, melted, smeared, blurry or half-drawn parts"
    ],
-   "typography": [
-    0.12,
-    "typography: fitting display font, legible sizes, outlines/shadows, no clipped, garbled or nonsensical text, numbers that make sense"
-   ],
-   "asset_finish": [
-    0.14,
-    "character and asset finish: characters, props and scenery rendered to one consistent style and quality, no melted, smeared or half-drawn parts"
-   ],
-   "composition": [
-    0.12,
-    "composition and readability: balanced layout, breathing room, nothing cramped or floating, readable at phone size"
-   ],
-   "originality": [
-    0.08,
-    "originality versus the references: its own identity, not a recoloured copy of a reference"
-   ],
-   "studio_shipped": [
-    0.12,
-    "reads as a studio-shipped screen rather than a generated or assembled mockup"
+   "ui_separation": [
+    0.18,
+    "interface layer reads as a distinct, crisp game HUD (clean panels, buttons, outlines, consistent radii) that stands apart from the world art instead of being painted in the same glossy render"
    ]
   },
   "n_refs": 2,
   "crop": "whole",
-  "primary": "bedrock/global.anthropic.claude-fable-5-2",
-  "runs": 2,
-  "aggregate": "mean",
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "runs": 3,
+  "aggregate": "median",
   "effort": "high",
   "fallback": "bedrock/global.anthropic.claude-opus-5-5",
   "models_json": "/var/lib/openbot/.omo/agent/models.json",
@@ -213,13 +197,13 @@
   "user_path": "/agents/scienceflow/reviewer",
   "kind": "home / main lobby screen",
   "refs": [
-   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__021.jpg",
-   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__058.jpg",
    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__083.jpg",
-   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__m402.jpg"
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__m402.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__044.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__057.jpg"
   ],
   "legacy_prompt": "You are an art director and you review ONE image: a screen of a mobile game. Decide whether it is a screenshot of a game that a professional studio has shipped on the app stores, or a mockup produced by an image generation model or assembled from generated art. Judge only the visual craft: the colour choices, the interface design, the character and object design, the consistency between elements, the typography, and whether every label, number and state makes sense. Ignore window frames, emulator bars, device status bars and compression. Score from 0 to 10: 10 = certainly shipped, 5 = cannot tell, 0 = certainly generated. Give the three strongest visual tells for your score, in French, each under 22 words, each naming the exact element it is about (which panel, which character, which colour). Answer JSON only: {\"score\": 0, \"verdict\": \"studio|generated\", \"tells\": [\"\", \"\", \"\"]}",
-  "harness_source": "ds-verify-harness (replaced by its winner at adoption)"
+  "harness_source": "ds-verify-harness winner judge_tells4_r3 (fresh blocks 0.640 vs grid8 0.587), from 02:37Z"
  },
  "images_cap_usd": 0,
  "knowledge": {
@@ -264,5 +248,6 @@
    }
   ],
   "today_score": "3.15 (twins 3.0-3.5)"
- }
+ },
+ "reviewer_cap_usd": 25
 }

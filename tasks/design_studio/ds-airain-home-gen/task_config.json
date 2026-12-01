@@ -120,6 +120,15 @@
   "Boutique",
   "Deck"
  ],
+ "tab_band": {
+  "y_min": 3600,
+  "labels": [
+   "Boutique",
+   "Deck",
+   "Combat",
+   "Lauriers"
+  ]
+ },
  "brand_words": [
   "clash",
   "royale",
@@ -176,46 +185,30 @@
   "usd_per_ref_est": 0.006
  },
  "reviewer": {
-  "name": "grid8_k2_whole_r2",
+  "name": "judge_tells4_r3",
   "criteria": {
-   "palette": [
-    0.12,
-    "colour and palette: a deliberate, limited palette, value contrast, saturation control, light"
+   "shipped_verdict": [
+    0.36,
+    "overall verdict against the references: could this pass as a screenshot from a studio-shipped game of this kind? 10 indistinguishable from the references, 5 close but with visible tells, 2 obvious generated or assembled mockup; use the full scale"
    ],
-   "hierarchy": [
-    0.14,
-    "visual hierarchy: one clear focal point and primary action, then secondary, then tertiary"
+   "game_logic": [
+    0.24,
+    "coherent game state: numbers, names, counters, timers and labels plausible and different where they should be; penalise repeated identical values, empty name plates, placeholder or garbled text, mockup clock, generic filler"
    ],
-   "hud_finish": [
-    0.16,
-    "HUD and interface finish: panels, buttons, bars, icons, counters drawn with a shipped game's polish (bevels, shadows, consistent corner radii, pixel-clean edges)"
+   "one_render": [
+    0.22,
+    "characters, props, tiles and scenery share one consistent render (same line, shading, lighting and detail level); penalise elements in a different style, melted, smeared, blurry or half-drawn parts"
    ],
-   "typography": [
-    0.12,
-    "typography: fitting display font, legible sizes, outlines/shadows, no clipped, garbled or nonsensical text, numbers that make sense"
-   ],
-   "asset_finish": [
-    0.14,
-    "character and asset finish: characters, props and scenery rendered to one consistent style and quality, no melted, smeared or half-drawn parts"
-   ],
-   "composition": [
-    0.12,
-    "composition and readability: balanced layout, breathing room, nothing cramped or floating, readable at phone size"
-   ],
-   "originality": [
-    0.08,
-    "originality versus the references: its own identity, not a recoloured copy of a reference"
-   ],
-   "studio_shipped": [
-    0.12,
-    "reads as a studio-shipped screen rather than a generated or assembled mockup"
+   "ui_separation": [
+    0.18,
+    "interface layer reads as a distinct, crisp game HUD (clean panels, buttons, outlines, consistent radii) that stands apart from the world art instead of being painted in the same glossy render"
    ]
   },
   "n_refs": 2,
   "crop": "whole",
-  "primary": "bedrock/global.anthropic.claude-fable-5-2",
-  "runs": 2,
-  "aggregate": "mean",
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "runs": 3,
+  "aggregate": "median",
   "effort": "high",
   "fallback": "bedrock/global.anthropic.claude-opus-5-5",
   "models_json": "/var/lib/openbot/.omo/agent/models.json",

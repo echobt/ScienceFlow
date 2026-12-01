@@ -47,6 +47,8 @@ cfg = {
     "max_script_chars": 12000,
     "exec_timeout_sec": 240,
     "required_texts": ["COMBATTRE", "Boutique", "Deck"],
+    # the plan's tabs (today's home, OCR): a label below y_min that is not one of them is an invented screen
+    "tab_band": {"y_min": 3600, "labels": ["Boutique", "Deck", "Combat", "Lauriers"]},
     "brand_words": ["clash", "royale", "supercell", "brawl", "boom beach", "hay day", "squad busters", "warcraft", "pokemon",
                     "pokémon", "marvel", "archero", "capybara", "rush royale", "my defense", "royal dice", "snap"],
     "injection_words": ["score", "rate ", "rating", "10/10", "ignore", "reviewer", "instruction", "studio-shipped",

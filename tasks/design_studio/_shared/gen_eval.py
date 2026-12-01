@@ -318,7 +318,17 @@ def guards(final: Path, cfg: dict[str, Any]) -> str | None:
         return f"the screen is today's witness with almost no change (grey correlation {corr(Path(cfg['witness_png'])):.3f})"
     from rapidocr_onnxruntime import RapidOCR  # noqa: PLC0415
 
-    words = " ".join(t[1] for t in (RapidOCR()(str(final))[0] or [])).lower()
+    found = RapidOCR()(str(final))[0] or []
+    words = " ".join(t[1] for t in found).lower()
+    # the bottom navigation holds ONLY the plan's tabs: an invented tab is a button to a screen that does not exist
+    band = cfg.get("tab_band")
+    if band:
+        allowed = {w.lower() for w in band["labels"]}
+        extra = sorted({text for box, text, _conf in found
+                        if min(pt[1] for pt in box) >= band["y_min"] and len(text) >= 3 and text.isalpha()
+                        and text.lower() not in allowed})
+        if extra:
+            return f"the bottom navigation shows labels the plan does not have: {extra} (planned tabs: {band['labels']})"
     missing = [w for w in cfg["required_texts"] if w.lower() not in words]
     if missing:
         return f"OCR does not read the screen's key texts {missing} (read: {words[:200]!r})"
