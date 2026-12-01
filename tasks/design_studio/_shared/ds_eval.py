@@ -250,6 +250,17 @@ def preview(patch: Path, cfg: dict[str, Any], out_png: Path) -> dict[str, Any]:
 # ------------------------------------------------------------------------------------------------ main
 def evaluate(patch: Path, cfg: dict[str, Any], workspace: Path) -> dict[str, Any]:
     t0 = time.time()
+    cap = cfg.get("reviewer_cap_usd")
+    if cap is not None:
+        spent = 0.0
+        ev = Path(cfg["events_path"])
+        for line in ev.read_text(encoding="utf-8").splitlines() if ev.is_file() else []:
+            try:
+                spent += float((json.loads(line).get("extra") or {}).get("reviewer_usd") or 0)
+            except (ValueError, AttributeError):
+                pass
+        if spent >= float(cap):
+            return fail("budget_cap", feedback=f"the task's reviewer budget is spent ({spent:.2f} of {cap} USD)")
     work = Path(tempfile.mkdtemp(prefix="sfds_", dir=cfg.get("scratch_dir") or None))
     try:
         bad, tree, changed = check_contract(patch, cfg, work)
@@ -338,7 +349,9 @@ def evaluate(patch: Path, cfg: dict[str, Any], workspace: Path) -> dict[str, Any
                  "relative": round(four["candidate"]["mean_of_four"] - four["witness"]["mean_of_four"], 3) if len(four) == 2 else None,
                  "summary": {k: {"mean": v["score"]} for k, v in g["items"].items()},
                  "rows": [{"name": r["name"], "tells": (r.get("missing") or []) + (r.get("different") or [])} for r in g["rows"]],
-                 "per_criterion": {k: g["items"][k]["per"] for k in ("candidate", "witness")}}
+                 "per_criterion": {k: g["items"][k]["per"] for k in ("candidate", "witness")},
+                 "reviewer_usd": sum((r.get("tokens") or [0, 0])[0] or 0 for r in g["rows"]) / 1e6 * 4.0
+                 + sum((r.get("tokens") or [0, 0])[1] or 0 for r in g["rows"]) / 1e6 * 20.0}
         else:
             q = reviewer.score_relative(candidate=cand_png, controls=controls, prompt=rev["prompt"], runs=int(rev.get("runs", 5)),
                                         twins=True, twin_controls=("witness",))
@@ -361,7 +374,7 @@ def evaluate(patch: Path, cfg: dict[str, Any], workspace: Path) -> dict[str, Any
             "extra": {"candidate_mean_of_four": cand4, "witness_mean_of_four": wit4, "controls": ctrl, "answered_by": q["answered_by"],
                       "asked": q["asked"], "fallback_calls": q["fallback_calls"], "calls": q["calls"], "target_md5": tgt["md5"],
                       "finish_issues": tgt["finish_issues"], "changed_files": changed, "seconds": round(time.time() - t0, 1),
-                      "candidate_tells": tells, "per_criterion": q.get("per_criterion")},
+                      "candidate_tells": tells, "per_criterion": q.get("per_criterion"), "reviewer_usd": q.get("reviewer_usd")},
         }
         keep = Path(cfg["events_path"]).parent / "candidates" / f"{tgt['md5'][:10]}.png"
         keep.parent.mkdir(parents=True, exist_ok=True)

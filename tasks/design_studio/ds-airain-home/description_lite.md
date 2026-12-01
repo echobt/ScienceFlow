@@ -9,7 +9,11 @@ fourteen screens are at 5 to 8; this is the weakest duel screen. Six earlier lan
 ## Objective
 
 Maximize `rel_quality` = the reviewer's score of your composed home MINUS the score of today's home, both judged blind
-in the same calls, each as the mean of the file and three invisible copies (twins). Higher is better; 0 = no gain;
+in the same calls, each as the mean of the file and three invisible copies (twins). The reviewer (owner rule 01/12)
+sees two real hit homes as references in every call and fills a criteria grid (palette, hierarchy, HUD finish,
+typography, asset finish, composition, originality, reads as studio-shipped), each with a reason; the score is the
+grid's weighted mean; the feedback gives what is different from and missing against the references. On this grid
+today's home scores about 6.1 (real homes about 8.5). Higher is better; 0 = no gain;
 +1.5 would be a large gain (an earlier lane's best was +0.44). Real homes and the owner's pick are scored in the same
 calls as controls.
 
