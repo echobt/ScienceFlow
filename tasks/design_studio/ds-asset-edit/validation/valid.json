@@ -1,0 +1,22 @@
+{
+ "name": "valid_panel_contrast_code",
+ "subject": "R",
+ "asset": "panneau_cadre",
+ "steps": [
+  {
+   "op": "load",
+   "as": "a",
+   "src": "asset:panneau_cadre"
+  },
+  {
+   "op": "adjust",
+   "as": "out",
+   "from": "a",
+   "brightness": 1,
+   "contrast": 1.12,
+   "saturation": 1.06,
+   "gamma": 1
+  }
+ ],
+ "final": "out"
+}

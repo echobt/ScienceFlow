@@ -1,0 +1,27 @@
+id: ds-asset-edit
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/edit.json
+  kind: json
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the one-asset edit search (built by ops/dedit3/setup.py)
+  path: /var/lib/openbot/work/scienceflow/dedit3/ds-asset-edit/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # asset recipe (sandboxed steps + at most 3 sunburst edits of ~90 s) + build judge + in-process composes of every screen
+  # that draws the asset + originality (3 calls) + judge5 block (2 x 5 runs x 10 to 14 files) + one analyst pass:
+  # about 6-15 minutes
+  timeout_sec: 1700
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.json
+  invalid_artifact: validation/invalid.json
+# Machine settings (subjects, assets, guards, caps, judge) in task_config.json, root-owned; no key or token here.

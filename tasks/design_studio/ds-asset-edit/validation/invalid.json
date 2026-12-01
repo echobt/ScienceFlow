@@ -1,0 +1,10 @@
+{
+ "name": "invalid_words_on_the_heap",
+ "subject": "R",
+ "asset": "tas_or",
+ "steps": [
+  {"op": "load", "as": "a", "src": "asset:tas_or"},
+  {"op": "text", "as": "out", "base": "a", "text": "JACKPOT", "xy": [1440, 1440], "size": 420, "font": "display", "fill": "#ffffff", "stroke": 24, "stroke_fill": "#000000", "anchor": "mm"}
+ ],
+ "final": "out"
+}
