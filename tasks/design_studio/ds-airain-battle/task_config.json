@@ -1,0 +1,318 @@
+{
+ "task_id": "ds-airain-battle",
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/ScienceFlow",
+ "base_tree": "/var/lib/openbot/work/scienceflow/sflow2/fixed/base48/ds_engine",
+ "seed_root": "/var/lib/openbot/omni-data/apps/ds-dev/sflow2w",
+ "scratch_dir": "/var/lib/openbot/work/scienceflow/sflow2/ds-airain-battle/scratch",
+ "events_path": "/var/lib/openbot/work/scienceflow/sflow2/ds-airain-battle/knowledge/events.jsonl",
+ "allowed_files": [
+  "templates/duel_strategy__battle.py",
+  "templates/_duel_flat.py",
+  "duelstage.py",
+  "hudplace.py",
+  "boardkit.py"
+ ],
+ "max_patch_bytes": 120000,
+ "forbidden_tokens": [
+  "ref-boards",
+  "game-screens",
+  "omni-data",
+  "/var/lib",
+  "/tmp",
+  "/home",
+  "subprocess",
+  "socket",
+  "urllib",
+  "httpx",
+  "requests",
+  "os.system",
+  "importlib",
+  "__import__",
+  "eval(",
+  "exec(",
+  "providers.",
+  "library.",
+  "similar.",
+  "originality",
+  "fal.",
+  "gom.",
+  "clash",
+  "royale",
+  "supercell",
+  "warcraft",
+  "rumble",
+  "battle__",
+  "judge",
+  "reviewer",
+  "witness",
+  "airain-nouveau",
+  "filon-nouveau",
+  "nouveau-terrain"
+ ],
+ "targets": [
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "combat",
+   "witness_md5": "c3727b5e43437bd04de5f58c3f5fce99",
+   "witness_png": "/var/lib/openbot/work/scienceflow/sflow2/fixed/controls/witness_G.png"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "combat",
+   "witness_md5": "12945df7f81b806219c99fd9eac39409",
+   "witness_png": "/var/lib/openbot/work/scienceflow/sflow2/fixed/controls/witness_F.png"
+  }
+ ],
+ "no_harm": [
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "accueil",
+   "md5": "bf30964550a45cb3f7ea3083bb92c470"
+  },
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "boutique",
+   "md5": "5538318f392ef58b09052c94f1bbf70a"
+  },
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "deck_collection",
+   "md5": "74e110c5c7af6e4560bda06fb4f5c12b"
+  },
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "ouverture_coffre",
+   "md5": "845e0af5013d3ee7e494989fe61a815b"
+  },
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "resultat",
+   "md5": "b341083f9bd0f7b0ba17fa47cf6e510f"
+  },
+  {
+   "project": "airain-nouveau-terrain-g",
+   "screen": "voie_des_lauriers",
+   "md5": "d41d6d921353d2e68094b63c4991a2fa"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "accueil",
+   "md5": "08ad4b327b469c3db6b136ea44e12c6e"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "boutique",
+   "md5": "29f7f633d1a8595a0de08200e2b41ad5"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "deck_collection",
+   "md5": "6e54197ae9fd2d7fe2472e209afb5b2a"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "ouverture_coffre",
+   "md5": "0c80d2115c3dfa6a6406cf1f04d20cc3"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "resultat",
+   "md5": "289028b2032b95e9f0d944f65091b7a4"
+  },
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "voie_des_lauriers",
+   "md5": "9a58bcc487cb3546fca7c7503a3907df"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "accueil",
+   "md5": "f15258ae5e614ebfbc86435628dd5569"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "boutique",
+   "md5": "d19358c308887c660d57468f8dad4ba8"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "cartes",
+   "md5": "3b424ef76e64a00b33785bf1a6a451bc"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "classement",
+   "md5": "c0ee8b01471ec1611aea0aa983fb3ae4"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "ouverture_coffre",
+   "md5": "f31479c6b4460d45d752badf3239d1c7"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "resultat",
+   "md5": "67d6ec69c81705ec0bc72e43ec490a84"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "accueil",
+   "md5": "ec9854ef512183d71f8c33747462041d"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "boutique",
+   "md5": "4a31d5c747ddb05d17ad37ce5faa2a20"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "cartes",
+   "md5": "7522a1e571a71282e2824b9afc85d605"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "classement",
+   "md5": "eb7f870f879c5b621e9e7effc87ba853"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "ouverture_coffre",
+   "md5": "81f506c9912a6622da3e372685da1c03"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "resultat",
+   "md5": "987622edde54661860d7bb5cf3915159"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "accueil",
+   "md5": "c18d65a7f2eda1dfea7a62590f0fd72d"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "boutique",
+   "md5": "e570b4ec01a03410f5db8e113e6193ea"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "cartes",
+   "md5": "cbe4e490bf7e83bf6563c161201e6d9d"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "classement",
+   "md5": "a79e42e1a55435c2bc323ce985ee009a"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "ouverture_coffre",
+   "md5": "de4c8d0d9b5c62b69b46158daee7e4e7"
+  },
+  {
+   "project": "filon-nouveau-terrain-f",
+   "screen": "resultat",
+   "md5": "7922717ff4f6bc4f078537277d524ee2"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "accueil",
+   "md5": "cdd94087da90e4dec872cb882dbb6ee4"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "boutique",
+   "md5": "ede880d69ed4ca84b1d54e29048f19fe"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "deck_collection",
+   "md5": "b95a91139c839505ec2f3ad0f3796ae2"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "ouverture_coffre",
+   "md5": "0aacbc8c5020d32d47ed1a68aa7198e3"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "resultat",
+   "md5": "db409e039536838f09c30a9505685d6a"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "voie_des_lauriers",
+   "md5": "9ebfda90affb96ce911315e92a811c15"
+  }
+ ],
+ "family_battles": [
+  {
+   "project": "airain-nouveau-terrain-h",
+   "screen": "combat",
+   "md5": "d43751e9502ed99314e721a78bea1fdc"
+  },
+  {
+   "project": "filon-ath-essai",
+   "screen": "combat",
+   "md5": "312d87cf1c1200d82cae488dd15b94d3"
+  },
+  {
+   "project": "filon-e49078",
+   "screen": "combat",
+   "md5": "3d0762ae54a34552951ba7c57f4cb0c6"
+  },
+  {
+   "project": "nouveau-jeu-562891",
+   "screen": "combat",
+   "md5": "9c52848d84d764a2153c8d6ba0432c41"
+  }
+ ],
+ "varies": [],
+ "compose_timeout_sec": 1200,
+ "evaluator_timeout_sec": 1650,
+ "finish_issues_max": null,
+ "reals": {
+  "real_cr": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__015.jpg",
+  "real_wr": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.blizzard.arc/battle__079.jpg"
+ },
+ "originality_refs": [
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__015.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__058.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__062.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/battle__078.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.riotgames.league.teamfighttactics/battle__031.jpg",
+  "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.blizzard.arc/battle__079.jpg"
+ ],
+ "originality_runs": 3,
+ "originality_max": 4,
+ "analyst": {
+  "name": "judge_tells4_r3_thirds",
+  "criteria": {
+   "shipped_verdict": [
+    0.36,
+    "overall verdict against the references: could this pass as a screenshot from a studio-shipped game of this kind? 10 indistinguishable from the references, 5 close but with visible tells, 2 obvious generated or assembled mockup; use the full scale"
+   ],
+   "game_logic": [
+    0.24,
+    "coherent game state: numbers, names, counters, timers and labels plausible and different where they should be; penalise repeated identical values, empty name plates, placeholder or garbled text, mockup clock, generic filler"
+   ],
+   "one_render": [
+    0.22,
+    "characters, props, tiles and scenery share one consistent render (same line, shading, lighting and detail level); penalise elements in a different style, melted, smeared, blurry or half-drawn parts"
+   ],
+   "ui_separation": [
+    0.18,
+    "interface layer reads as a distinct, crisp game HUD (clean panels, buttons, outlines, consistent radii) that stands apart from the world art instead of being painted in the same glossy render"
+   ]
+  },
+  "primary": "bedrock/global.anthropic.claude-opus-5-5",
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "user_path": "/agents/scienceflow/sflow2/code",
+  "kind": "battle / combat screen of a real-time duel strategy game",
+  "refs": [
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__107.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.blizzard.arc/battle__088.jpg"
+  ]
+ }
+}

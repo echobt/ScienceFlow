@@ -1,0 +1,11 @@
+--- a/ds_engine/templates/duel_strategy__battle.py
++++ b/ds_engine/templates/duel_strategy__battle.py
+@@ -692,7 +692,7 @@
+ FLOOR_TONE, FLOOR_LIGHT, FLOOR_BEVEL, FLOOR_BEVEL_W = 0.04, 0.07, 0.05, 0.05
+ FLOOR_SLAB_HUE, FLOOR_SLAB_SAT = 14.0, 0.08  # per slab: hue offset up to +- degrees, saturation offset up to +- share
+ FLOOR_DRIFT, FLOOR_DRIFT_CELLS = 0.0, 2.5     # slow hue drift (degrees of sd) over this many cells; 0 = off
+-FLOOR_SEAM = 0.5                             # the grid lines blended this far toward their cells' own tone
++FLOOR_SEAM = 0.8                             # the grid lines blended this far toward their cells' own tone
+ FLOOR_OUT_RATIO, FLOOR_OUT_MARGIN, FLOOR_OUT_FEATHER = 0.80, 0.3, 0.4
+ FLOOR_CHROMA, FLOOR_DARK = 0.035, 0.45       # a floor pixel: chroma within this of its cell's, value above this share
+ 

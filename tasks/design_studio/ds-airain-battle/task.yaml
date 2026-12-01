@@ -1,0 +1,26 @@
+id: ds-airain-battle
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/candidate.patch
+  kind: unified_diff
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the battle code search (built by setup_battle_code.py)
+  path: /var/lib/openbot/work/scienceflow/sflow2/ds-airain-battle/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # contract + 42 composes in process (6 projects in parallel, ~3 min) + originality (2 x 3 calls) + judge5 block
+  # (2 x 5 runs x 18 files = 180 calls) + two analyst passes (6 calls): about 8-15 minutes
+  timeout_sec: 1700
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.patch
+  invalid_artifact: validation/invalid.patch
+# Machine settings (assets, layers, fonts, guards, caps, judge) in task_config.json, root-owned; no key or token here.

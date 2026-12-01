@@ -1,0 +1,8 @@
+{
+ "name": "valid_tray_shadow_code",
+ "steps": [
+  {"op": "load", "as": "base", "src": "witness"},
+  {"op": "script", "as": "out", "code": "import numpy as np\nfrom PIL import Image, ImageFilter\nim = layers['base'].convert('RGB')\nW, H = im.size\na = np.asarray(im).astype(float)\ny0 = int(0.792 * H)\n# a soft vertical gradient on the bottom tray (the tray's material drawn by code): darker at the bottom, a light rim at the top\ng = np.linspace(1.06, 0.86, H - y0)[:, None, None]\na[y0:] = np.clip(a[y0:] * g, 0, 255)\na[y0:y0 + 6] = np.clip(a[y0:y0 + 6] * 1.25 + 12, 0, 255)\n# a contact shadow under the board's bottom edge\nsh = np.linspace(0.78, 1.0, 40)[:, None, None]\na[y0 - 40:y0] = a[y0 - 40:y0] * sh\nout = Image.fromarray(a.astype('uint8'))"}
+ ],
+ "final": "out"
+}
