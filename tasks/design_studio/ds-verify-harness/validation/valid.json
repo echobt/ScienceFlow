@@ -1,0 +1,43 @@
+{
+ "name": "grid8_k2_whole_r2",
+ "criteria": {
+  "palette": [
+   0.12,
+   "colour and palette: a deliberate, limited palette, value contrast, saturation control, light"
+  ],
+  "hierarchy": [
+   0.14,
+   "visual hierarchy: one clear focal point and primary action, then secondary, then tertiary"
+  ],
+  "hud_finish": [
+   0.16,
+   "HUD and interface finish: panels, buttons, bars, icons, counters drawn with a shipped game's polish (bevels, shadows, consistent corner radii, pixel-clean edges)"
+  ],
+  "typography": [
+   0.12,
+   "typography: fitting display font, legible sizes, outlines/shadows, no clipped, garbled or nonsensical text, numbers that make sense"
+  ],
+  "asset_finish": [
+   0.14,
+   "character and asset finish: characters, props and scenery rendered to one consistent style and quality, no melted, smeared or half-drawn parts"
+  ],
+  "composition": [
+   0.12,
+   "composition and readability: balanced layout, breathing room, nothing cramped or floating, readable at phone size"
+  ],
+  "originality": [
+   0.08,
+   "originality versus the references: its own identity, not a recoloured copy of a reference"
+  ],
+  "studio_shipped": [
+   0.12,
+   "reads as a studio-shipped screen rather than a generated or assembled mockup"
+  ]
+ },
+ "n_refs": 2,
+ "crop": "whole",
+ "primary": "bedrock/global.anthropic.claude-fable-5-2",
+ "runs": 2,
+ "aggregate": "mean",
+ "effort": "high"
+}

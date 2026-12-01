@@ -1,0 +1,25 @@
+id: ds-verify-harness
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/harness.json
+  kind: json
+metric:
+  name: harness_fitness
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the verification search (built by _shared/build_verify_feed.py)
+  path: /var/lib/openbot/work/scienceflow/ds-verify-harness/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # one calibration block: 34 items x runs (<= 110 calls) + 12 twin calls, 12 in parallel: about 4-9 minutes
+  timeout_sec: 1500
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.json
+  invalid_artifact: validation/invalid.json
+# Machine settings (calibration set, reference pool, limits) in task_config.json, root-owned; no key or token here.

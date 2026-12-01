@@ -1,0 +1,368 @@
+{
+ "task_id": "ds-verify-harness",
+ "engine_python": "/var/lib/openbot/work/media/omni/.venv/bin/python",
+ "scienceflow_repo": "/var/lib/openbot/work/scienceflow/ScienceFlow",
+ "events_path": "/var/lib/openbot/work/scienceflow/ds-verify-harness/knowledge/events.jsonl",
+ "models": [
+  "bedrock/global.anthropic.claude-fable-5-2",
+  "bedrock/global.anthropic.claude-opus-5-5"
+ ],
+ "fallback": "bedrock/global.anthropic.claude-opus-5-5",
+ "cost_ref_usd": 1.5,
+ "gateway_cap_usd": 30,
+ "limits": {
+  "max_criteria": 12,
+  "min_refs": 2,
+  "max_refs": 4,
+  "max_runs": 3,
+  "max_calls": 110
+ },
+ "forbidden_tokens": [
+  "clash",
+  "royale",
+  "supercell",
+  "defense",
+  "airain",
+  "filon",
+  "home__",
+  "shop__",
+  "/var/lib",
+  ".png",
+  ".jpg"
+ ],
+ "reviewer": {
+  "models_json": "/var/lib/openbot/.omo/agent/models.json",
+  "parallel": 12,
+  "user_path": "/agents/scienceflow/verify"
+ },
+ "calibration": {
+  "items": [
+   {
+    "id": "o01",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/accueil/v16.png",
+    "known": 3.15
+   },
+   {
+    "id": "o02",
+    "group": "ours",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/boutique/v17.png",
+    "known": 8.0
+   },
+   {
+    "id": "o03",
+    "group": "ours",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/combat/v20.png",
+    "known": 7.6
+   },
+   {
+    "id": "o04",
+    "group": "ours",
+    "kind": "deck",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/deck_collection/v14.png",
+    "known": 8.1
+   },
+   {
+    "id": "o05",
+    "group": "ours",
+    "kind": "reward",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/ouverture_coffre/v14.png",
+    "known": 4.6
+   },
+   {
+    "id": "o06",
+    "group": "ours",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/resultat/v17.png",
+    "known": 5.4
+   },
+   {
+    "id": "o07",
+    "group": "ours",
+    "kind": "map",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/voie_des_lauriers/v13.png",
+    "known": 8.0
+   },
+   {
+    "id": "o08",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-e49078/screens/accueil/v6.png",
+    "known": 3.25
+   },
+   {
+    "id": "o09",
+    "group": "ours",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-e49078/screens/combat/v16.png",
+    "known": 8.15
+   },
+   {
+    "id": "o10",
+    "group": "ours",
+    "kind": "reward",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-e49078/screens/ouverture_coffre/v4.png",
+    "known": 3.25
+   },
+   {
+    "id": "o11",
+    "group": "ours",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-e49078/screens/boutique/v8.png",
+    "known": 5.05
+   },
+   {
+    "id": "o12",
+    "group": "ours",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-e49078/screens/resultat/v7.png",
+    "known": 6.15
+   },
+   {
+    "id": "o13",
+    "group": "ours",
+    "kind": "reward",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-ath-essai/screens/ouverture_coffre/v3.png",
+    "known": 3.05
+   },
+   {
+    "id": "o14",
+    "group": "ours",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/filon-ath-essai/screens/combat/v19.png",
+    "known": 3.65
+   },
+   {
+    "id": "o15",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/work/ds-lanes/dhomefield/composed/A_r1monde.png",
+    "known": 2.05
+   },
+   {
+    "id": "o16",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/work/ds-lanes/dhomefield/composed/A_r3rails.png",
+    "known": 2.95
+   },
+   {
+    "id": "p01",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/accueil/v8.png",
+    "known": 2.2
+   },
+   {
+    "id": "p02",
+    "group": "ours",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/accueil/v7.png"
+   },
+   {
+    "id": "p03",
+    "group": "ours",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/boutique/v8.png"
+   },
+   {
+    "id": "p04",
+    "group": "ours",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/boutique/v7.png"
+   },
+   {
+    "id": "p05",
+    "group": "ours",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/combat/v12.png"
+   },
+   {
+    "id": "p06",
+    "group": "ours",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/combat/v11.png"
+   },
+   {
+    "id": "p07",
+    "group": "ours",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/resultat/v8.png"
+   },
+   {
+    "id": "p08",
+    "group": "ours",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/apps/design-studio/projects/nouveau-jeu-562891/screens/resultat/v7.png"
+   },
+   {
+    "id": "r01",
+    "group": "real",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__044.jpg"
+   },
+   {
+    "id": "r02",
+    "group": "real",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__057.jpg"
+   },
+   {
+    "id": "r03",
+    "group": "real",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/shop__184.jpg"
+   },
+   {
+    "id": "r04",
+    "group": "real",
+    "kind": "shop",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/shop__115.jpg"
+   },
+   {
+    "id": "r05",
+    "group": "real",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__058.jpg"
+   },
+   {
+    "id": "r06",
+    "group": "real",
+    "kind": "battle",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/battle__080.jpg"
+   },
+   {
+    "id": "r07",
+    "group": "real",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/result__206.jpg"
+   },
+   {
+    "id": "r08",
+    "group": "real",
+    "kind": "result",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__150.jpg"
+   },
+   {
+    "id": "r09",
+    "group": "real",
+    "kind": "reward",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/reward__m284.jpg"
+   },
+   {
+    "id": "r10",
+    "group": "real",
+    "kind": "home",
+    "path": "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__m134.jpg"
+   }
+  ],
+  "pairs": [
+   {
+    "better": "p01",
+    "worse": "p02",
+    "source": "owner pick 26/11: Airain home v8 over v7"
+   },
+   {
+    "better": "p03",
+    "worse": "p04",
+    "source": "owner pick 26/11: Airain shop v8 over v7"
+   },
+   {
+    "better": "p05",
+    "worse": "p06",
+    "source": "owner pick 26/11: Airain battle v12 over v11"
+   },
+   {
+    "better": "p07",
+    "worse": "p08",
+    "source": "owner pick 26/11: Airain result v8 over v7"
+   },
+   {
+    "better": "o02",
+    "worse": "o01",
+    "source": "judge D41: Airain shop 8.0 over home 3.15"
+   },
+   {
+    "better": "o09",
+    "worse": "o14",
+    "source": "judge D41: Filon battle 8.15 over FilonATH battle 3.65"
+   },
+   {
+    "better": "o04",
+    "worse": "o05",
+    "source": "judge D41: Airain deck 8.1 over chest 4.6"
+   },
+   {
+    "better": "o12",
+    "worse": "o10",
+    "source": "judge D41: Filon result 6.15 over chest 3.25"
+   },
+   {
+    "better": "o01",
+    "worse": "o15",
+    "source": "lane dhomefield J1: today's home 3.05 over monde 2.05"
+   }
+  ],
+  "ref_pool": {
+   "home": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__021.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__058.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__083.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__m402.jpg"
+   ],
+   "shop": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/shop__172.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/shop__065.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/shop__190.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/shop__117.jpg"
+   ],
+   "battle": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__015.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/battle__078.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/battle__107.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/battle__082.jpg"
+   ],
+   "result": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/result__205.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__081.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__139.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/result__106.jpg"
+   ],
+   "reward": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/reward__m293.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/reward__m085.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/reward__m189.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/reward__m197.jpg"
+   ],
+   "deck": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/deck__m066.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/deck__m009.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/deck__m218.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/deck__m020.jpg"
+   ],
+   "map": [
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/map__m206.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/map__m048.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/map__m233.jpg",
+    "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/map__m170.jpg"
+   ]
+  },
+  "kind_names": {
+   "home": "home / main lobby screen",
+   "shop": "shop screen",
+   "battle": "battle / combat screen",
+   "result": "end of match result screen",
+   "reward": "chest opening / reward screen",
+   "deck": "deck / card collection screen",
+   "map": "progression map / trophy road screen"
+  },
+  "twin_items": [
+   "o01",
+   "o02",
+   "r01"
+  ]
+ }
+}
