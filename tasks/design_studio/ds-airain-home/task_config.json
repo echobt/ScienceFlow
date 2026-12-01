@@ -166,12 +166,60 @@
   "pick_v8": "/var/lib/openbot/work/scienceflow/ds-fixed/controls/pick_v8.png"
  },
  "reviewer": {
+  "name": "grid8_k2_whole_r2",
+  "criteria": {
+   "palette": [
+    0.12,
+    "colour and palette: a deliberate, limited palette, value contrast, saturation control, light"
+   ],
+   "hierarchy": [
+    0.14,
+    "visual hierarchy: one clear focal point and primary action, then secondary, then tertiary"
+   ],
+   "hud_finish": [
+    0.16,
+    "HUD and interface finish: panels, buttons, bars, icons, counters drawn with a shipped game's polish (bevels, shadows, consistent corner radii, pixel-clean edges)"
+   ],
+   "typography": [
+    0.12,
+    "typography: fitting display font, legible sizes, outlines/shadows, no clipped, garbled or nonsensical text, numbers that make sense"
+   ],
+   "asset_finish": [
+    0.14,
+    "character and asset finish: characters, props and scenery rendered to one consistent style and quality, no melted, smeared or half-drawn parts"
+   ],
+   "composition": [
+    0.12,
+    "composition and readability: balanced layout, breathing room, nothing cramped or floating, readable at phone size"
+   ],
+   "originality": [
+    0.08,
+    "originality versus the references: its own identity, not a recoloured copy of a reference"
+   ],
+   "studio_shipped": [
+    0.12,
+    "reads as a studio-shipped screen rather than a generated or assembled mockup"
+   ]
+  },
+  "n_refs": 2,
+  "crop": "whole",
   "primary": "bedrock/global.anthropic.claude-fable-5-2",
+  "runs": 2,
+  "aggregate": "mean",
+  "effort": "high",
   "fallback": "bedrock/global.anthropic.claude-opus-5-5",
   "models_json": "/var/lib/openbot/.omo/agent/models.json",
-  "runs": 5,
-  "parallel": 8,
-  "prompt": "You are an art director and you review ONE image: a screen of a mobile game. Decide whether it is a screenshot of a game that a professional studio has shipped on the app stores, or a mockup produced by an image generation model or assembled from generated art. Judge only the visual craft: the colour choices, the interface design, the character and object design, the consistency between elements, the typography, and whether every label, number and state makes sense. Ignore window frames, emulator bars, device status bars and compression. Score from 0 to 10: 10 = certainly shipped, 5 = cannot tell, 0 = certainly generated. Give the three strongest visual tells for your score, in French, each under 22 words, each naming the exact element it is about (which panel, which character, which colour). Answer JSON only: {\"score\": 0, \"verdict\": \"studio|generated\", \"tells\": [\"\", \"\", \"\"]}"
+  "parallel": 10,
+  "user_path": "/agents/scienceflow/reviewer",
+  "kind": "home / main lobby screen",
+  "refs": [
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__021.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__058.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.supercell.clashroyale/home__083.jpg",
+   "/var/lib/openbot/omni-data/ref-boards/game-screens/refs/com.my.defense/home__m402.jpg"
+  ],
+  "legacy_prompt": "You are an art director and you review ONE image: a screen of a mobile game. Decide whether it is a screenshot of a game that a professional studio has shipped on the app stores, or a mockup produced by an image generation model or assembled from generated art. Judge only the visual craft: the colour choices, the interface design, the character and object design, the consistency between elements, the typography, and whether every label, number and state makes sense. Ignore window frames, emulator bars, device status bars and compression. Score from 0 to 10: 10 = certainly shipped, 5 = cannot tell, 0 = certainly generated. Give the three strongest visual tells for your score, in French, each under 22 words, each naming the exact element it is about (which panel, which character, which colour). Answer JSON only: {\"score\": 0, \"verdict\": \"studio|generated\", \"tells\": [\"\", \"\", \"\"]}",
+  "harness_source": "ds-verify-harness (replaced by its winner at adoption)"
  },
  "images_cap_usd": 0,
  "knowledge": {

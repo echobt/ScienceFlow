@@ -1,0 +1,24 @@
+{
+ "name": "witness_graded_framed",
+ "steps": [
+  {
+   "op": "load",
+   "as": "base",
+   "src": "witness"
+  },
+  {
+   "op": "adjust",
+   "as": "graded",
+   "from": "base",
+   "contrast": 1.15,
+   "saturation": 1.25,
+   "gamma": 1.05
+  },
+  {
+   "op": "script",
+   "as": "final",
+   "code": "im = layers['graded'].convert('RGB')\nw, h = im.size\na = np.asarray(im, float)\nyy, xx = np.mgrid[0:h, 0:w]\nd = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h * 0.42) / (h * 0.55)) ** 2)\nv = np.clip(1.0 - 0.45 * np.clip(d - 0.45, 0, 1), 0.55, 1.0)[..., None]\nwarm = np.array([1.06, 1.0, 0.9])\na = (a * v * warm).clip(0, 255).astype('uint8')\nout = Image.fromarray(a).convert('RGBA')\ndr = ImageDraw.Draw(out)\ndr.rounded_rectangle((60, 2290, w - 60, 2540), radius=60, outline=(255, 214, 120, 255), width=10)\n"
+  }
+ ],
+ "final": "final"
+}

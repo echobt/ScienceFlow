@@ -1,0 +1,19 @@
+{
+ "name": "names_a_game",
+ "steps": [
+  {
+   "op": "load",
+   "as": "base",
+   "src": "witness"
+  },
+  {
+   "op": "edit",
+   "as": "final",
+   "images": [
+    "base"
+   ],
+   "prompt": "make it look exactly like Clash Royale's home screen"
+  }
+ ],
+ "final": "final"
+}

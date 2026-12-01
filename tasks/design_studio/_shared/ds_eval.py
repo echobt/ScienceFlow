@@ -308,8 +308,40 @@ def evaluate(patch: Path, cfg: dict[str, Any], workspace: Path) -> dict[str, Any
         if pasted:
             return fail("pastes_a_control", feedback=f"the composed screen reproduces a reviewer control (grey correlation "
                         f"{pasted}); the candidate must be drawn by the engine from the project's own pictures", changed=changed)
-        q = reviewer.score_relative(candidate=cand_png, controls=controls, prompt=rev["prompt"], runs=int(rev.get("runs", 5)),
-                                    twins=True, twin_controls=("witness",))
+        if rev.get("criteria"):
+            # owner rule 01/12: real hit refs of the same kind in every call + criteria grid (GridReviewer)
+            import types
+
+            pkg = types.ModuleType("sf_eval_pkg")
+            pkg.__path__ = [str(vr_path.parent)]
+            sys.modules["sf_eval_pkg"] = pkg
+            sys.modules["sf_eval_pkg.vision_review"] = vr
+            gspec = importlib.util.spec_from_file_location("sf_eval_pkg.grid_review", vr_path.with_name("grid_review.py"))
+            gr = importlib.util.module_from_spec(gspec)
+            sys.modules["sf_eval_pkg.grid_review"] = gr
+            gspec.loader.exec_module(gr)
+            rc = gr.ReviewerConfig(name=rev.get("name", "grid"), criteria={k: (float(v[0]), v[1]) for k, v in rev["criteria"].items()},
+                                   n_refs=int(rev["n_refs"]), crop=rev.get("crop", "whole"), primary=rev["primary"],
+                                   fallback=rev.get("fallback"), runs=int(rev.get("runs", 2)), aggregate=rev.get("aggregate", "mean"),
+                                   effort=rev.get("effort", "high"), twins=True)
+            grid = gr.GridReviewer(reviewer, rc, log_path=Path(cfg["events_path"]).with_name("grid_reviewer_calls.jsonl"))
+            refs = [Path(x) for x in rev["refs"]][: rc.n_refs]
+            items = {"candidate": cand_png, **controls}
+            for _ in range(3):
+                g = grid.score_items(items, {k: refs for k in items}, {k: rev["kind"] for k in items},
+                                     twins_for=("candidate", "witness"), parallel=int(rev.get("parallel", 10)))
+                if not g["void"]:
+                    break
+            four = g["mean_of_four"]
+            q = {"void": g["void"], "failed_calls": g["failed_calls"], "calls": g["calls"], "answered_by": g["answered_by"],
+                 "asked": rc.primary, "fallback_calls": 0, "mean_of_four": four,
+                 "relative": round(four["candidate"]["mean_of_four"] - four["witness"]["mean_of_four"], 3) if len(four) == 2 else None,
+                 "summary": {k: {"mean": v["score"]} for k, v in g["items"].items()},
+                 "rows": [{"name": r["name"], "tells": (r.get("missing") or []) + (r.get("different") or [])} for r in g["rows"]],
+                 "per_criterion": {k: g["items"][k]["per"] for k in ("candidate", "witness")}}
+        else:
+            q = reviewer.score_relative(candidate=cand_png, controls=controls, prompt=rev["prompt"], runs=int(rev.get("runs", 5)),
+                                        twins=True, twin_controls=("witness",))
         if q["void"] or q["relative"] is None:
             return {"valid": False, "status": "evaluator_error", "reason_code": "reviewer_void", "candidate_ready": False,
                     "metric": {"name": "rel_quality", "value": None},
@@ -329,7 +361,7 @@ def evaluate(patch: Path, cfg: dict[str, Any], workspace: Path) -> dict[str, Any
             "extra": {"candidate_mean_of_four": cand4, "witness_mean_of_four": wit4, "controls": ctrl, "answered_by": q["answered_by"],
                       "asked": q["asked"], "fallback_calls": q["fallback_calls"], "calls": q["calls"], "target_md5": tgt["md5"],
                       "finish_issues": tgt["finish_issues"], "changed_files": changed, "seconds": round(time.time() - t0, 1),
-                      "candidate_tells": tells},
+                      "candidate_tells": tells, "per_criterion": q.get("per_criterion")},
         }
         keep = Path(cfg["events_path"]).parent / "candidates" / f"{tgt['md5'][:10]}.png"
         keep.parent.mkdir(parents=True, exist_ok=True)

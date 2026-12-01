@@ -1,0 +1,26 @@
+id: ds-airain-home-gen
+category: design_studio
+profile: opt_solver
+description: description_lite.md
+artifact:
+  path: artifacts/recipe.json
+  kind: json
+metric:
+  name: rel_quality
+  lower_is_better: false
+  type: benchmark
+  authoritative: true
+inputs:
+  required: true
+  # knowledge feed of the generation search (built by _shared/build_gen_feed.py)
+  path: /var/lib/openbot/work/scienceflow/ds-airain-home-gen/feed
+evaluator:
+  entrypoint: evaluator.py:evaluate
+  # recipe (sandboxed non-generative steps + at most 4 sunburst steps of ~90 s) + one reviewer block of the harness
+  # chosen by ds-verify-harness (candidate + witness, twins): about 4-10 minutes
+  timeout_sec: 1500
+  visible_to_agent: false
+validation:
+  valid_artifact: validation/valid.json
+  invalid_artifact: validation/invalid.json
+# Machine settings (assets, fonts, caps, the reviewer harness) in task_config.json, root-owned; no key or token here.
