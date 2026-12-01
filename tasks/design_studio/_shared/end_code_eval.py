@@ -45,6 +45,9 @@ BG = _load("sf_battle_gen_eval", "battle_gen_eval.py")
 EG = _load("sf_end_gen_eval", "end_gen_eval.py")
 
 
+PROBE = "scienceflow-evaluator-probe"   # the workspace of ScienceFlow's preflight runs of the validation samples
+
+
 def fail(reason: str, feedback: str, **extra: Any) -> dict[str, Any]:
     return {"valid": False, "status": "invalid_candidate", "reason_code": reason, "metric": {"name": "rel_quality", "value": None},
             "feedback": feedback, "extra": extra}
@@ -59,6 +62,8 @@ def seen_md5s(cfg: dict[str, Any]) -> dict[str, str]:
         except ValueError:
             continue
         k = (ev.get("extra") or {}).get("targets_md5")
+        if PROBE in str(ev.get("workspace")):   # a preflight probe is not a worker's candidate
+            continue
         if k and ev.get("reason_code") not in ("reviewer_void", "evaluator_exception"):
             out[k] = f"{ev.get('at')} metric {ev.get('metric')} {ev.get('reason_code') or 'scored'}"
     return out
@@ -208,7 +213,7 @@ def main() -> int:
         result = {"valid": False, "status": "evaluator_error", "reason_code": "evaluator_exception", "candidate_ready": False,
                   "metric": {"name": "rel_quality", "value": None}, "feedback": f"{type(e).__name__}: {e}",
                   "extra": {"trace": traceback.format_exc()[-2000:]}}
-    if result.get("reason_code") != "reviewer_void":
+    if result.get("reason_code") != "reviewer_void" and PROBE not in str(ws):   # preflight probes stay out of the live log
         log_event(cfg, ws, patch, result)
     Path(a.out).write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     return 0
